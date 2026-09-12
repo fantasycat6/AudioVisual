@@ -204,6 +204,40 @@
         background-color: rgba(255, 103, 104, 0.2);
         color: #ff6768;
     }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        
+        .admin-menu {
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .dashboard-grid {
+            grid-template-columns: 1fr !important;
+            gap: 16px !important;
+        }
+        
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .table th,
+        .table td {
+            min-width: 120px;
+        }
+    }
 </style>
 
 <div class="main-container">
@@ -258,7 +292,7 @@
         </a>
     </div>
     
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
+    <div class="dashboard-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">📈 24小时调用趋势</h3>

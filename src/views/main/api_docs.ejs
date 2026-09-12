@@ -146,6 +146,42 @@
         margin-bottom: 12px;
         font-size: 15px;
     }
+/* 响应式设计 */
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 24px;
+        }
+
+        .endpoint {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .method-badge {
+            min-width: 48px;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .param-table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        .param-table th,
+        .param-table td {
+            min-width: 120px;
+        }
+
+        .code-block {
+            font-size: 12px;
+            padding: 12px;
+        }
+    }
 </style>
 
 <div class="main-container">

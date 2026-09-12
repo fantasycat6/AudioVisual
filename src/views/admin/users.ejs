@@ -274,6 +274,33 @@
         margin-top: 16px;
     }
 
+/* 响应式设计 */
+    @media (max-width: 768px) {
+        .table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        .table th,
+        .table td {
+            min-width: 120px;
+        }
+
+        .actions {
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .modal-content {
+            padding: 16px;
+        }
+
+        .modal-footer {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
 </style>
 
 <div class="main-container">

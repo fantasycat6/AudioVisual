@@ -220,6 +220,31 @@
         border-color: #ff6768;
         background-color: rgba(255, 103, 104, 0.1);
     }
+/* 响应式设计 */
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 24px;
+        }
+
+        .parse-form {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .parse-form .btn-parse,
+        .parse-form .api-select {
+            width: 100%;
+        }
+
+        .result-iframe {
+            height: 450px;
+        }
+
+        .quick-links-grid {
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+        }
+    }
 </style>
 
 <div class="main-container">

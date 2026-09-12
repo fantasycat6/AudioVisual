@@ -273,6 +273,41 @@
         font-size: 12px;
         margin-top: 4px;
     }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+        .profile-header {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+        }
+        
+        .info-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        
+        .api-key-value {
+            word-break: break-all;
+        }
+        
+        .api-key-actions {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+        
+        .logs-table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .logs-table th,
+        .logs-table td {
+            min-width: 120px;
+        }
+    }
 </style>
 
 <div class="main-container">
@@ -510,6 +545,23 @@
     .page-ellipsis {
         color: #666;
         padding: 0 4px;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+        .pagination {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .page-numbers {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .page-ellipsis {
+            display: none;
+        }
     }
 </style>
 

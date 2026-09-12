@@ -372,6 +372,53 @@
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
+/* 响应式设计 */
+    @media (max-width: 768px) {
+        .navbar {
+            flex-wrap: wrap;
+            height: auto;
+            padding: 10px 12px;
+            gap: 8px;
+        }
+
+        .navbar-menu {
+            order: 3;
+            flex-basis: 100%;
+            justify-content: space-between;
+            gap: 4px;
+            padding-top: 8px;
+            margin-top: 4px;
+            border-top: 1px solid #3a3a4a;
+        }
+
+        .navbar-user {
+            margin-left: auto;
+        }
+
+        .user-info {
+            display: none;
+        }
+
+        .navbar-user .btn {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .flash-messages {
+            left: 16px;
+            right: 16px;
+            top: 64px;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .modal-content {
+            padding: 16px;
+        }
+    }
     </style>
 </head>
 <body>

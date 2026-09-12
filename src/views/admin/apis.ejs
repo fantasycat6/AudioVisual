@@ -286,6 +286,31 @@
         padding: 40px;
         color: #666;
     }
+/* 响应式设计 */
+    @media (max-width: 768px) {
+        .api-item {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .api-info {
+            flex: 1 1 100%;
+        }
+
+        .api-actions {
+            flex: 1 1 100%;
+            justify-content: flex-end;
+        }
+
+        .modal-content {
+            padding: 16px;
+        }
+
+        .modal-footer {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
 </style>
 
 <div class="main-container">
