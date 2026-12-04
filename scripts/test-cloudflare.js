@@ -77,10 +77,7 @@ async function main() {
     const worker = require(outfile);
     const env = {
         DB: makeMockD1(SQL),
-        SESSION_SECRET: 'test-secret-for-local-validation',
-        ADMIN_USERNAME: 'admin',
-        ADMIN_PASSWORD: 'admin123',
-        ADMIN_EMAIL: 'admin@example.com'
+        SESSION_SECRET: 'test-secret-for-local-validation'
     };
 
     let cookie = '';
@@ -130,10 +127,10 @@ async function main() {
     assert(res.status === 200, '首页渲染成功');
     if (!html.includes('AudioVisual')) console.log('[调试] 首页 HTML 片段:', html.slice(0, 800));
     assert(html.includes('AudioVisual'), '首页包含站点标题');
-    // 环境变量已预创建管理员，因此该注册用户是普通用户
-    assert(!html.includes('管理后台'), '普通用户不显示管理员入口');
+    // 无预置管理员，第一个注册用户自动成为管理员
+    assert(html.includes('管理后台'), '首个注册用户显示管理员入口');
     res = await call('/admin');
-    assert(res.status === 302, '普通用户访问后台被拒绝');
+    assert(res.status === 200, '首个注册用户可访问后台');
 
     res = await call('/api/apis');
     const apis = await res.json();
@@ -165,7 +162,7 @@ async function main() {
     res = await call('/login', {
         method: 'POST',
         headers: { 'content-type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ username: 'admin', password: 'admin123' })
+        body: new URLSearchParams({ username: 'tester', password: 'secret123' })
     });
     assert(res.status === 302, '管理员登录成功');
     for (const page of ['/admin', '/admin/users', '/admin/apis', '/admin/drama-sites', '/admin/backup', '/admin/call-logs']) {

@@ -15,9 +15,10 @@ binding = "DB"
 database_name = "audiovisual"
 database_id = "56973f3e-fb03-4491-84e8-9feee3eabafe"
 
-# 管理员账号：首次初始化默认创建 admin / admin
-# 生产环境请通过 Cloudflare Secret 设置 ADMIN_PASSWORD 覆盖此值，并尽快修改密码
+# 会话签名密钥：留空时代码使用内置默认值，生产环境请务必设置强随机值
+# 推荐用 Secret 覆盖（Secret 优先级高于 vars，且不会写进仓库）：
+#   npx wrangler pages secret put SESSION_SECRET --project-name audiovisual
+# 账号无需预置：第一个自行注册的用户会自动成为管理员。
+# 其他自定义变量/密钥可按需要在此 [vars] 添加，或用 wrangler secret put 写入。
 [vars]
-ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "admin"
-ADMIN_EMAIL = "admin@example.com"
+SESSION_SECRET = ""
