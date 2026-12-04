@@ -18,7 +18,7 @@
     }
     
     .hero p {
-        color: #999;
+        color: var(--text-muted);
     }
     
     .stats-grid {
@@ -29,7 +29,7 @@
     }
     
     .stat-card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 20px;
         text-align: center;
@@ -38,17 +38,17 @@
     .stat-value {
         font-size: 28px;
         font-weight: bold;
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .stat-label {
-        color: #999;
+        color: var(--text-muted);
         font-size: 13px;
         margin-top: 4px;
     }
     
     .card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         margin-bottom: 24px;
@@ -61,20 +61,20 @@
     }
     
     .code-block {
-        background-color: #1e1e2f;
+        background-color: var(--bg);
         border-radius: 8px;
         padding: 16px;
         font-family: 'Consolas', 'Monaco', monospace;
         font-size: 13px;
         overflow-x: auto;
         margin: 12px 0;
-        color: #e0e0e0;
+        color: var(--text-muted);
     }
     
-    .code-block .keyword { color: #c678dd; }
-    .code-block .string { color: #98c379; }
-    .code-block .comment { color: #5c6370; }
-    .code-block .method { color: #61afef; }
+    .code-block .keyword { color: var(--accent); }
+    .code-block .string { color: var(--success); }
+    .code-block .comment { color: var(--text-muted); }
+    .code-block .method { color: var(--info); }
     
     .endpoint {
         display: flex;
@@ -92,12 +92,12 @@
         text-align: center;
     }
     
-    .method-get { background-color: #28a745; color: #fff; }
-    .method-post { background-color: #007bff; color: #fff; }
+    .method-get { background-color: var(--success); color: #fff; }
+    .method-post { background-color: var(--info); color: #fff; }
     
     .endpoint-path {
         font-family: monospace;
-        color: #e0e0e0;
+        color: var(--text-muted);
         font-size: 14px;
     }
     
@@ -110,22 +110,22 @@
     .param-table th, .param-table td {
         padding: 10px 12px;
         text-align: left;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .param-table th {
-        color: #999;
+        color: var(--text-muted);
         font-weight: 500;
         font-size: 13px;
     }
     
     .param-name {
         font-family: monospace;
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .param-required {
-        color: #ffc107;
+        color: var(--warning);
         font-size: 11px;
         margin-left: 8px;
     }
@@ -133,7 +133,7 @@
     .auth-method {
         margin: 20px 0;
         padding-bottom: 20px;
-        border-bottom: 1px dashed #3a3a4a;
+        border-bottom: 1px dashed var(--border);
     }
     
     .auth-method:last-child {
@@ -142,7 +142,7 @@
     }
     
     .auth-method h4 {
-        color: #61afef;
+        color: var(--info);
         margin-bottom: 12px;
         font-size: 15px;
     }
@@ -211,7 +211,7 @@
     
     <div class="card">
         <h2 class="card-title">认证方式</h2>
-        <p style="color: #999; margin-bottom: 12px;">
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
             API 支持三种认证方式，请任选其一：
         </p>
         
@@ -247,7 +247,7 @@ Headers: Authorization: Bearer <span class="string">your_api_key</span>
             <span class="endpoint-path">/api/parse/smart</span>
         </div>
         
-        <p style="color: #999; margin-bottom: 12px;">自动尝试多个解析接口，直到成功或全部失败。</p>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">自动尝试多个解析接口，直到成功或全部失败。</p>
         
         <table class="param-table">
             <thead>
@@ -311,7 +311,7 @@ curl "<span class="string">https://your-domain/api/parse/smart?api_key=your_key&
             <span class="endpoint-path">/api/parse/quick</span>
         </div>
         
-        <p style="color: #999;">获取所有可用解析接口列表，返回 JSON 格式。</p>
+        <p style="color: var(--text-muted);">获取所有可用解析接口列表，返回 JSON 格式。</p>
     </div>
     
     <div class="card">
@@ -322,7 +322,7 @@ curl "<span class="string">https://your-domain/api/parse/smart?api_key=your_key&
             <span class="endpoint-path">/api/apis</span>
         </div>
         
-        <p style="color: #999;">获取所有启用的解析接口。</p>
+        <p style="color: var(--text-muted);">获取所有启用的解析接口。</p>
     </div>
     
     <div class="card">
@@ -333,7 +333,7 @@ curl "<span class="string">https://your-domain/api/parse/smart?api_key=your_key&
             <span class="endpoint-path">/api/drama-sites</span>
         </div>
         
-        <p style="color: #999;">获取所有启用的影视导航站点。</p>
+        <p style="color: var(--text-muted);">获取所有启用的影视导航站点。</p>
     </div>
 </div>
 

@@ -20,7 +20,7 @@
     }
     
     .page-header .subtitle {
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
     }
     
@@ -32,7 +32,7 @@
     }
     
     .stat-card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 8px;
         padding: 16px;
     }
@@ -40,17 +40,17 @@
     .stat-value {
         font-size: 24px;
         font-weight: bold;
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .stat-label {
-        color: #999;
+        color: var(--text-muted);
         font-size: 13px;
         margin-top: 4px;
     }
     
     .stat-note {
-        color: #666;
+        color: var(--text-muted);
         font-size: 12px;
         margin-top: 2px;
         font-style: italic;
@@ -58,7 +58,7 @@
     
     /* 过滤器面板 */
     .filter-panel {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 8px;
         padding: 20px;
         margin-bottom: 24px;
@@ -68,7 +68,7 @@
         font-size: 16px;
         font-weight: 600;
         margin-bottom: 16px;
-        color: #fff;
+        color: var(--text);
     }
     
     .filter-row {
@@ -87,21 +87,21 @@
     
     .filter-label {
         font-size: 12px;
-        color: #999;
+        color: var(--text-muted);
     }
     
     .filter-input, .filter-select {
         padding: 8px 12px;
-        background-color: #1e1e2f;
-        border: 1px solid #3a3a4a;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
         border-radius: 6px;
-        color: #fff;
+        color: var(--text);
         font-size: 14px;
     }
     
     .filter-input:focus, .filter-select:focus {
         outline: none;
-        border-color: #ff6768;
+        border-color: var(--accent);
     }
     
     .filter-actions {
@@ -112,7 +112,7 @@
     
     /* 日志表格 */
     .logs-table-wrapper {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 8px;
         overflow: hidden;
         margin-bottom: 24px;
@@ -124,8 +124,8 @@
     }
     
     .logs-table th {
-        background-color: #2a2a3a;
-        color: #999;
+        background-color: var(--bg-hover);
+        color: var(--text-muted);
         font-weight: 500;
         font-size: 12px;
         text-transform: uppercase;
@@ -137,8 +137,8 @@
     
     .logs-table td {
         padding: 16px;
-        border-bottom: 1px solid #3a3a4a;
-        color: #ccc;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-muted);
         font-size: 13px;
         vertical-align: top;
     }
@@ -148,7 +148,7 @@
     }
     
     .logs-table tr:hover td {
-        background-color: #2a2a3a;
+        background-color: var(--bg-hover);
     }
     
     /* 状态徽章 */
@@ -171,7 +171,7 @@
     
     .user-name {
         font-weight: 500;
-        color: #fff;
+        color: var(--text);
     }
     
     .user-email {
@@ -192,8 +192,8 @@
     }
     
     .video-url-container:hover {
-        background-color: #3a3a4a;
-        border-color: #4dabf7;
+        background-color: var(--border-strong);
+        border-color: var(--info);
     }
     
     /* 复制按钮交互效果 */
@@ -202,19 +202,19 @@
     }
     
     .copy-video-url-btn:hover {
-        background-color: #4dabf7 !important;
+        background-color: var(--info) !important;
         transform: scale(1.05);
     }
     
     .status-success {
-        background-color: rgba(40, 167, 69, 0.2);
-        color: #28a745;
-        border: 1px solid rgba(40, 167, 69, 0.3);
+        background-color: var(--success-soft);
+        color: var(--success);
+        border: 1px solid var(--success-soft);
     }
     
     .status-error {
         background-color: rgba(220, 53, 69, 0.2);
-        color: #dc3545;
+        color: var(--danger);
         border: 1px solid rgba(220, 53, 69, 0.3);
     }
     
@@ -228,14 +228,14 @@
     }
     
     .pagination-info {
-        color: #999;
+        color: var(--text-muted);
         font-size: 13px;
     }
     
     .pagination-button {
         padding: 8px 16px;
-        background-color: #2a2a3a;
-        color: #fff;
+        background-color: var(--bg-hover);
+        color: var(--text);
         border: none;
         border-radius: 6px;
         cursor: pointer;
@@ -244,7 +244,7 @@
     }
     
     .pagination-button:hover:not(:disabled) {
-        background-color: #ff6768;
+        background-color: var(--accent);
     }
     
     .pagination-button:disabled {
@@ -256,7 +256,7 @@
     .empty-state {
         text-align: center;
         padding: 60px 20px;
-        color: #666;
+        color: var(--text-muted);
     }
     
     .empty-icon {
@@ -268,7 +268,7 @@
     .empty-title {
         font-size: 18px;
         margin-bottom: 8px;
-        color: #999;
+        color: var(--text-muted);
     }
     
     .empty-description {
@@ -279,7 +279,7 @@
     /* 工具提示 */
     .tooltip {
         position: relative;
-        text-decoration: underline dotted #999;
+        text-decoration: underline dotted var(--text-muted);
         cursor: help;
     }
     
@@ -290,7 +290,7 @@
         left: 50%;
         transform: translateX(-50%);
         background-color: #000;
-        color: #fff;
+        color: var(--text);
         padding: 8px 12px;
         border-radius: 4px;
         font-size: 12px;
@@ -453,10 +453,10 @@
                         <div class="user-info">
                             <div class="user-name"><%= log.user_username %></div>
                             <% if (log.user_email) { %>
-                            <div class="user-email" style="font-size: 11px; color: #666;"><%= log.user_email %></div>
+                            <div class="user-email" style="font-size: 11px; color: var(--text-muted);"><%= log.user_email %></div>
                             <% } %>
                             <% if (log.user_id) { %>
-                            <div class="user-id" style="font-size: 11px; color: #999;">ID: <%= log.user_id %></div>
+                            <div class="user-id" style="font-size: 11px; color: var(--text-muted);">ID: <%= log.user_id %></div>
                             <% } %>
                         </div>
                         <% } else if (log.user_id) { %>
@@ -478,7 +478,7 @@
                         <% if (log.api_name) { %>
                         <div><%= log.api_name %></div>
                         <% if (log.api_id) { %>
-                        <div style="font-size: 11px; color: #666;">ID: <%= log.api_id %></div>
+                        <div style="font-size: 11px; color: var(--text-muted);">ID: <%= log.api_id %></div>
                         <% } %>
                         <% } else { %>
                         未知接口
@@ -487,27 +487,27 @@
                     <td>
                         <% if (log.video_url) { %>
                         <div class="video-url-wrapper" style="position: relative; max-width: 200px;">
-                            <div class="video-url-container" style="display: flex; align-items: center; gap: 8px; background-color: #2a2a3a; padding: 6px 10px; border-radius: 6px; border: 1px solid #3a3a4a;">
+                            <div class="video-url-container" style="display: flex; align-items: center; gap: 8px; background-color: var(--bg-hover); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);">
                                 <% if (log.video_url.includes('http')) { %>
                                 <a href="<%= log.video_url %>" target="_blank" rel="noopener" 
-                                   style="text-decoration: none; color: #4dabf7; flex: 1; min-width: 0;">
+                                   style="text-decoration: none; color: var(--info); flex: 1; min-width: 0;">
                                     <div style="font-size: 12px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                         <%= log.video_url %>
                                     </div>
                                 </a>
                                 <% } else { %>
-                                <div style="font-size: 12px; color: #999; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                <div style="font-size: 12px; color: var(--text-muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                     <%= log.video_url %>
                                 </div>
                                 <% } %>
                                 <button class="copy-video-url-btn" onclick="copyVideoUrl('<%= log.id %>', '<%= log.video_url %>')" 
-                                        style="padding: 4px 8px; font-size: 11px; background-color: #3a3a5a; border: none; border-radius: 4px; color: #fff; cursor: pointer; min-width: 45px; transition: background-color 0.2s;">
+                                        style="padding: 4px 8px; font-size: 11px; background-color: var(--border-strong); border: none; border-radius: 4px; color: var(--text); cursor: pointer; min-width: 45px; transition: background-color 0.2s;">
                                     复制
                                 </button>
                             </div>
                         </div>
                         <% } else { %>
-                        <span style="color: #666; font-size: 12px;">无URL</span>
+                        <span style="color: var(--text-muted); font-size: 12px;">无URL</span>
                         <% } %>
                     </td>
                     <td>
@@ -523,19 +523,19 @@
                             <%= log.response_time_ms.toLocaleString() %>ms
                         </span>
                         <% } else { %>
-                        <span style="color: #666;">-</span>
+                        <span style="color: var(--text-muted);">-</span>
                         <% } %>
                     </td>
                     <td>
                         <% if (log.error_message) { %>
-                        <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #dc3545; font-size: 12px;"
+                        <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--danger); font-size: 12px;"
                              title="<%= log.error_message %>">
                             <%= log.error_message %>
                         </div>
                         <% } else if (!log.success) { %>
-                        <span style="color: #dc3545;">未知错误</span>
+                        <span style="color: var(--danger);">未知错误</span>
                         <% } else { %>
-                        <span style="color: #666;">-</span>
+                        <span style="color: var(--text-muted);">-</span>
                         <% } %>
                     </td>
                 </tr>
@@ -579,14 +579,14 @@ function copyVideoUrl(logId, url) {
             
             // 更新按钮文字
             btn.textContent = '✓ 已复制';
-            btn.style.backgroundColor = '#28a745';
-            btn.style.color = '#fff';
+            btn.style.backgroundColor = 'var(--success)';
+            btn.style.color = 'var(--text)';
             
             // 3秒后恢复
             setTimeout(() => {
                 btn.textContent = originalText;
-                btn.style.backgroundColor = '#3a3a5a';
-                btn.style.color = '#fff';
+                btn.style.backgroundColor = 'var(--border-strong)';
+                btn.style.color = 'var(--text)';
             }, 3000);
             
             // 控制台日志

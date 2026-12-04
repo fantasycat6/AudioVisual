@@ -166,7 +166,12 @@ function adminRequired(req, res, next) {
     if (!req.user || !req.user.is_admin) {
         if (req.accepts('html')) {
             req.flash = req.flash || {};
-            req.flash.error = '需要管理员权限';
+            if (typeof req.flash.error === 'function') {
+                req.flash.error('需要管理员权限');
+            } else {
+                req.session.flash = req.session.flash || {};
+                req.session.flash.error = ['需要管理员权限'];
+            }
             return res.redirect('/');
         }
         return res.status(403).json({ error: 'Forbidden', message: '需要管理员权限' });
@@ -182,18 +187,27 @@ function getCurrentUser(req) {
 // 格式化中国时间
 function formatChinaTime(date, format = '%Y-%m-%d %H:%M:%S') {
     if (!date) return '';
-    
-    const d = new Date(date);
-    // 转换为中国时区 (UTC+8)
-    d.setHours(d.getHours() + 8);
-    
-    const year = d.getUTCFullYear();
-    const month = String(d.getUTCMonth() + 1).padStart(2, '0');
-    const day = String(d.getUTCDate()).padStart(2, '0');
-    const hours = String(d.getUTCHours()).padStart(2, '0');
-    const minutes = String(d.getUTCMinutes()).padStart(2, '0');
-    const seconds = String(d.getUTCSeconds()).padStart(2, '0');
-    
+
+    let year, month, day, hours, minutes, seconds;
+
+    // 数据库里的时间是"中国本地时间字符串"，直接按字段解析，避免服务器时区影响
+    if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}/.test(date)) {
+        const parts = date.replace('T', ' ').replace(/\.\d+/, '')
+            .replace(/[+-]\d{2}:?\d{2}$|Z$/, '').trim().split(/\s+/);
+        [year, month, day] = parts[0].split('-');
+        [hours, minutes, seconds = '00'] = (parts[1] || '00:00:00').split(':');
+    } else {
+        // ISO 字符串 / Date / 时间戳：按 UTC+8 平移后取 UTC 字段
+        const d = new Date(date);
+        d.setTime(d.getTime() + 8 * 60 * 60 * 1000);
+        year = d.getUTCFullYear();
+        month = String(d.getUTCMonth() + 1).padStart(2, '0');
+        day = String(d.getUTCDate()).padStart(2, '0');
+        hours = String(d.getUTCHours()).padStart(2, '0');
+        minutes = String(d.getUTCMinutes()).padStart(2, '0');
+        seconds = String(d.getUTCSeconds()).padStart(2, '0');
+    }
+
     return format
         .replace('%Y', year)
         .replace('%m', month)

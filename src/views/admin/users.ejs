@@ -17,17 +17,17 @@
     }
     
     .page-header a {
-        color: #999;
+        color: var(--text-muted);
         text-decoration: none;
         font-size: 14px;
     }
     
     .page-header a:hover {
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         margin-bottom: 24px;
@@ -39,7 +39,7 @@
         align-items: center;
         margin-bottom: 20px;
         padding-bottom: 12px;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .card-title {
@@ -58,21 +58,21 @@
     }
     
     .btn-primary {
-        background-color: #ff6768;
+        background-color: var(--accent);
         color: #fff;
     }
     
     .btn-primary:hover {
-        background-color: #ff5252;
+        background-color: var(--accent-hover);
     }
     
     .btn-secondary {
-        background-color: #3a3a4a;
-        color: #fff;
+        background-color: var(--border-strong);
+        color: var(--text);
     }
     
     .btn-secondary:hover {
-        background-color: #4a4a5a;
+        background-color: var(--border-strong);
     }
     
     .btn-sm {
@@ -81,12 +81,12 @@
     }
     
     .btn-danger {
-        background-color: #dc3545;
+        background-color: var(--danger);
         color: #fff;
     }
     
     .btn-danger:hover {
-        background-color: #c82333;
+        background-color: var(--danger-hover);
     }
     
     .table {
@@ -97,17 +97,17 @@
     .table th, .table td {
         padding: 12px;
         text-align: left;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .table th {
-        color: #666;
+        color: var(--text-muted);
         font-weight: 500;
         font-size: 13px;
     }
     
     .table tr:hover {
-        background-color: #2a2a3a;
+        background-color: var(--bg-hover);
     }
     
     .badge {
@@ -118,13 +118,13 @@
     }
     
     .badge-success {
-        background-color: rgba(40, 167, 69, 0.2);
-        color: #5cdb7a;
+        background-color: var(--success-soft);
+        color: var(--success-text);
     }
     
     .badge-admin {
-        background-color: rgba(255, 103, 104, 0.2);
-        color: #ff6768;
+        background-color: rgba(var(--accent-rgb), 0.2);
+        color: var(--accent);
     }
     
     .actions {
@@ -150,7 +150,7 @@
     }
     
     .modal-content {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         max-width: 400px;
@@ -172,7 +172,7 @@
     .modal-close {
         background: none;
         border: none;
-        color: #999;
+        color: var(--text-muted);
         font-size: 24px;
         cursor: pointer;
     }
@@ -183,7 +183,7 @@
     
     .form-label {
         display: block;
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
         margin-bottom: 6px;
     }
@@ -191,16 +191,16 @@
     .form-input {
         width: 100%;
         padding: 10px 14px;
-        background-color: #1e1e2f;
-        border: 1px solid #3a3a4a;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
         border-radius: 6px;
-        color: #fff;
+        color: var(--text);
         font-size: 14px;
     }
     
     .form-input:focus {
         outline: none;
-        border-color: #ff6768;
+        border-color: var(--accent);
     }
     
     .modal-footer {
@@ -221,13 +221,13 @@
         transform: translateY(-50%);
         background: none;
         border: none;
-        color: #666;
+        color: var(--text-muted);
         cursor: pointer;
         padding: 4px;
     }
     
     .password-toggle:hover {
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .form-input.with-toggle {
@@ -252,13 +252,13 @@
         transition: all 0.3s;
     }
 
-    .password-strength-bar.weak { width: 33%; background: #dc3545; }
-    .password-strength-bar.medium { width: 66%; background: #ffc107; }
-    .password-strength-bar.strong { width: 100%; background: #28a745; }
+    .password-strength-bar.weak { width: 33%; background: var(--danger); }
+    .password-strength-bar.medium { width: 66%; background: var(--warning); }
+    .password-strength-bar.strong { width: 100%; background: var(--success); }
 
     .strength-text {
         font-size: 12px;
-        color: #666;
+        color: var(--text-muted);
         margin-top: 4px;
     }
 
@@ -267,8 +267,8 @@
         margin-top: 4px;
     }
 
-    .password-match.match { color: #28a745; }
-    .password-match.mismatch { color: #dc3545; }
+    .password-match.match { color: var(--success); }
+    .password-match.mismatch { color: var(--danger); }
 
     .confirm-group {
         margin-top: 16px;
@@ -349,7 +349,7 @@
                         <button class="btn btn-secondary btn-sm" onclick="showResetPassword(<%= u.id %>)">重置密码</button>
                         <button class="btn btn-danger btn-sm" onclick="deleteUser(<%= u.id %>, '<%= u.username %>')">删除</button>
                         <% } else { %>
-                        <span style="color: #666; font-size: 12px; margin-right: 8px;">当前用户</span>
+                        <span style="color: var(--text-muted); font-size: 12px; margin-right: 8px;">当前用户</span>
                         <button class="btn btn-secondary btn-sm" onclick="showChangeOwnPassword()">修改密码</button>
                         <% } %>
                     </td>

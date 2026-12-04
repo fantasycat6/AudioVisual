@@ -17,7 +17,7 @@
     }
     
     .page-header p {
-        color: #999;
+        color: var(--text-muted);
     }
     
     .stats-grid {
@@ -28,7 +28,7 @@
     }
     
     .stat-card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         transition: all 0.2s;
@@ -46,17 +46,17 @@
     .stat-value {
         font-size: 32px;
         font-weight: bold;
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .stat-label {
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
         margin-top: 4px;
     }
     
     .card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         margin-bottom: 24px;
@@ -68,7 +68,7 @@
         align-items: center;
         margin-bottom: 20px;
         padding-bottom: 12px;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .card-title {
@@ -90,21 +90,21 @@
     }
     
     .btn-primary {
-        background-color: #ff6768;
+        background-color: var(--accent);
         color: #fff;
     }
     
     .btn-primary:hover {
-        background-color: #ff5252;
+        background-color: var(--accent-hover);
     }
     
     .btn-secondary {
-        background-color: #3a3a4a;
-        color: #fff;
+        background-color: var(--border-strong);
+        color: var(--text);
     }
     
     .btn-secondary:hover {
-        background-color: #4a4a5a;
+        background-color: var(--border-strong);
     }
     
     .chart-container {
@@ -117,7 +117,7 @@
     
     .chart-bar {
         flex: 1;
-        background: linear-gradient(to top, #ff6768 0%, #ff8787 100%);
+        background: linear-gradient(to top, var(--accent) 0%, var(--accent-hover) 100%);
         border-radius: 4px 4px 0 0;
         min-height: 2px;
         transition: all 0.2s;
@@ -133,7 +133,7 @@
         justify-content: space-between;
         padding: 8px 0;
         font-size: 11px;
-        color: #666;
+        color: var(--text-muted);
     }
     
     .admin-menu {
@@ -143,19 +143,19 @@
     }
     
     .admin-menu-item {
-        background-color: #1e1e2f;
-        border: 1px solid #3a3a4a;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
         border-radius: 10px;
         padding: 20px;
         text-align: center;
         text-decoration: none;
-        color: #fff;
+        color: var(--text);
         transition: all 0.2s;
     }
     
     .admin-menu-item:hover {
-        border-color: #ff6768;
-        background-color: rgba(255, 103, 104, 0.1);
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.1);
     }
     
     .admin-menu-item .icon {
@@ -175,17 +175,17 @@
     .table th, .table td {
         padding: 12px;
         text-align: left;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .table th {
-        color: #666;
+        color: var(--text-muted);
         font-weight: 500;
         font-size: 13px;
     }
     
     .table tr:hover {
-        background-color: #2a2a3a;
+        background-color: var(--bg-hover);
     }
     
     .badge {
@@ -196,13 +196,13 @@
     }
     
     .badge-success {
-        background-color: rgba(40, 167, 69, 0.2);
-        color: #5cdb7a;
+        background-color: var(--success-soft);
+        color: var(--success-text);
     }
     
     .badge-admin {
-        background-color: rgba(255, 103, 104, 0.2);
-        color: #ff6768;
+        background-color: rgba(var(--accent-rgb), 0.2);
+        color: var(--accent);
     }
     
     /* 响应式设计 */
@@ -296,7 +296,7 @@
         <div class="card">
             <div class="card-header">
                 <h3 class="card-title">📈 24小时调用趋势</h3>
-                <span style="color: #999; font-size: 13px;">成功率: <%= success_rate %>%</span>
+                <span style="color: var(--text-muted); font-size: 13px;">成功率: <%= success_rate %>%</span>
             </div>
             <div class="chart-container" id="chartContainer"></div>
             <div class="chart-labels" id="chartLabels"></div>
@@ -323,7 +323,7 @@
                     <% }); %>
                     <% } else { %>
                     <tr>
-                        <td colspan="2" style="text-align: center; color: #666;">暂无数据</td>
+                        <td colspan="2" style="text-align: center; color: var(--text-muted);">暂无数据</td>
                     </tr>
                     <% } %>
                 </tbody>
@@ -359,7 +359,7 @@
         labelsContainer.innerHTML = '';
         
         if (!counts.length || !hours.length) {
-            countsContainer.innerHTML = '<div style="text-align:center;color:#666;padding:40px;">暂无数据</div>';
+            countsContainer.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:40px;">暂无数据</div>';
             return;
         }
         

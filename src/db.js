@@ -160,16 +160,12 @@ function autoMigrate() {
 }
 
 // 获取当前中国时间字符串 (格式: YYYY-MM-DD HH:mm:ss)
+// 使用 UTC+8 平移后取 UTC 字段，避免服务器系统时区不同导致时间错乱
 function getChinaNowStr() {
-    const now = new Date();
-    // 直接获取本地时间的各个部分并格式化
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    const now = new Date(Date.now() + 8 * 60 * 60 * 1000);
+    const p = n => String(n).padStart(2, '0');
+    return `${now.getUTCFullYear()}-${p(now.getUTCMonth() + 1)}-${p(now.getUTCDate())} ` +
+        `${p(now.getUTCHours())}:${p(now.getUTCMinutes())}:${p(now.getUTCSeconds())}`;
 }
 
 // ============================================
@@ -565,7 +561,7 @@ const APICallLog = {
         FROM api_call_logs l 
         LEFT JOIN users u ON l.user_id = u.id 
         ORDER BY l.created_at DESC 
-        LIMIT ${limit}`);
+        LIMIT ?`, [limit]);
         if (result.length === 0) return [];
         return this._rowsToLogs(result[0].columns, result[0].values);
     },
@@ -606,8 +602,9 @@ const APICallLog = {
         LEFT JOIN users u ON l.user_id = u.id 
         ${whereClause} 
         ORDER BY l.created_at DESC 
-        LIMIT ${limit} OFFSET ${offset}`;
+        LIMIT ? OFFSET ?`;
         
+        whereParams.push(limit, offset);
         const result = db.exec(query, whereParams);
         if (result.length === 0) return [];
         return this._rowsToLogs(result[0].columns, result[0].values);
@@ -652,7 +649,7 @@ const APICallLog = {
         LEFT JOIN users u ON l.user_id = u.id 
         WHERE l.user_id = ? 
         ORDER BY l.created_at DESC 
-        LIMIT ${limit}`, [userId]);
+        LIMIT ?`, [userId, limit]);
         if (result.length === 0) return [];
         return this._rowsToLogs(result[0].columns, result[0].values);
     },
@@ -687,46 +684,33 @@ const APICallLog = {
     getLast24HoursTrend() {
         const hours = [];
         const counts = [];
-        
-        // 使用中国时间计算24小时
-        const now = new Date();
-        now.setHours(now.getHours() + 8); // 转为中国时间
-        
+
+        // created_at 存储的是中国本地时间字符串，直接在 UTC+8 时间轴上生成小时桶
+        const shifted = new Date(Date.now() + 8 * 60 * 60 * 1000);
+        const hourStart = new Date(shifted);
+        hourStart.setUTCMinutes(0, 0, 0);
+        const p = n => String(n).padStart(2, '0');
+
         for (let i = 23; i >= 0; i--) {
-            const hourStart = new Date(now);
-            hourStart.setHours(hourStart.getHours() - i - 1);
-            hourStart.setMinutes(0, 0, 0);
-            
-            const hourEnd = new Date(now);
-            hourEnd.setHours(hourEnd.getHours() - i);
-            hourEnd.setMinutes(0, 0, 0);
-            
-            // 使用中国时区的 ISO 字符串
-            const startStr = hourStart.toISOString().slice(0, 19).replace('T', ' ');
-            const endStr = hourEnd.toISOString().slice(0, 19).replace('T', ' ');
-            
-            // 获取小时显示 (中国时区的小时)
-            const chinaHour = hourStart.getUTCHours().toString().padStart(2, '0');
-            hours.push(`${chinaHour}:00`);
-            
-            // 查询该小时的记录数
+            const start = new Date(hourStart.getTime() - i * 3600000);
+            const end = new Date(start.getTime() + 3600000);
+            const startStr = `${start.getUTCFullYear()}-${p(start.getUTCMonth() + 1)}-${p(start.getUTCDate())} ${p(start.getUTCHours())}:00:00`;
+            const endStr = `${end.getUTCFullYear()}-${p(end.getUTCMonth() + 1)}-${p(end.getUTCDate())} ${p(end.getUTCHours())}:00:00`;
+
+            hours.push(`${p(start.getUTCHours())}:00`);
             try {
                 const result = db.exec('SELECT COUNT(*) as count FROM api_call_logs WHERE created_at >= ? AND created_at < ?', [startStr, endStr]);
-                if (result.length > 0 && result[0].values.length > 0) {
-                    counts.push(result[0].values[0][0] || 0);
-                } else {
-                    counts.push(0);
-                }
+                counts.push(result.length > 0 && result[0].values.length > 0 ? (result[0].values[0][0] || 0) : 0);
             } catch (e) {
                 counts.push(0);
             }
         }
-        
+
         return { hours, counts };
     },
     
     getApiStats(limit = 10) {
-        const result = db.exec(`SELECT api_name, COUNT(*) as count FROM api_call_logs WHERE api_name IS NOT NULL GROUP BY api_name ORDER BY count DESC LIMIT ${limit}`);
+        const result = db.exec('SELECT api_name, COUNT(*) as count FROM api_call_logs WHERE api_name IS NOT NULL GROUP BY api_name ORDER BY count DESC LIMIT ?', [limit]);
         if (result.length === 0) return [];
         return result[0].values.map(row => ({ api_name: row[0], count: row[1] }));
     },

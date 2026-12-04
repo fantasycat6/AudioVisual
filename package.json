@@ -5,7 +5,11 @@
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "dev": "nodemon src/app.js",
+    "build:cf": "node scripts/build-cloudflare.js",
+    "dev:cf": "wrangler pages dev public",
+    "test:cf": "node scripts/test-cloudflare.js",
+    "deploy:cf": "npm run build:cf && wrangler pages deploy public"
   },
   "dependencies": {
     "axios": "^1.6.7",
@@ -21,6 +25,7 @@
     "uuid": "^9.0.0"
   },
   "devDependencies": {
+    "esbuild": "^0.25.12",
     "nodemon": "^3.0.3"
   },
   "author": "AudioVisual",

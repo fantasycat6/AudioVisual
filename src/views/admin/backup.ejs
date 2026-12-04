@@ -17,11 +17,11 @@
     }
     
     .page-header p {
-        color: #999;
+        color: var(--text-muted);
     }
     
     .card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         margin-bottom: 24px;
@@ -33,7 +33,7 @@
         align-items: center;
         margin-bottom: 20px;
         padding-bottom: 12px;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .card-title {
@@ -55,21 +55,21 @@
     }
     
     .btn-primary {
-        background-color: #ff6768;
+        background-color: var(--accent);
         color: #fff;
     }
     
     .btn-primary:hover {
-        background-color: #ff5252;
+        background-color: var(--accent-hover);
     }
     
     .btn-secondary {
-        background-color: #3a3a4a;
-        color: #fff;
+        background-color: var(--border-strong);
+        color: var(--text);
     }
     
     .btn-secondary:hover {
-        background-color: #4a4a5a;
+        background-color: var(--border-strong);
     }
     
     .btn-sm {
@@ -78,21 +78,21 @@
     }
     
     .btn-success {
-        background-color: #28a745;
+        background-color: var(--success);
         color: #fff;
     }
     
     .btn-success:hover {
-        background-color: #218838;
+        background-color: var(--success);
     }
     
     .btn-danger {
-        background-color: #dc3545;
+        background-color: var(--danger);
         color: #fff;
     }
     
     .btn-danger:hover {
-        background-color: #c82333;
+        background-color: var(--danger-hover);
     }
     
     .table {
@@ -103,33 +103,33 @@
     .table th, .table td {
         padding: 12px;
         text-align: left;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .table th {
-        color: #666;
+        color: var(--text-muted);
         font-weight: 500;
         font-size: 13px;
     }
     
     .table tr:hover {
-        background-color: #2a2a3a;
+        background-color: var(--bg-hover);
     }
     
     .file-size {
-        color: #999;
+        color: var(--text-muted);
         font-size: 13px;
     }
     
     .backup-desc {
-        color: #666;
+        color: var(--text-muted);
         font-size: 13px;
     }
     
     .empty-state {
         text-align: center;
         padding: 40px;
-        color: #666;
+        color: var(--text-muted);
     }
     
     .empty-state .icon {
@@ -143,7 +143,7 @@
     }
     
     .import-area {
-        border: 2px dashed #3a3a4a;
+        border: 2px dashed var(--border);
         border-radius: 8px;
         padding: 40px;
         text-align: center;
@@ -152,12 +152,12 @@
     }
     
     .import-area:hover {
-        border-color: #ff6768;
+        border-color: var(--accent);
     }
     
     .import-area.dragover {
-        border-color: #ff6768;
-        background-color: rgba(255, 103, 104, 0.1);
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.1);
     }
     
     .import-options {
@@ -171,17 +171,17 @@
         padding: 12px 20px;
         border-radius: 8px;
         cursor: pointer;
-        border: 1px solid #3a3a4a;
+        border: 1px solid var(--border);
         transition: all 0.2s;
     }
     
     .import-option:hover {
-        border-color: #ff6768;
+        border-color: var(--accent);
     }
     
     .import-option.selected {
-        border-color: #ff6768;
-        background-color: rgba(255, 103, 104, 0.1);
+        border-color: var(--accent);
+        background-color: rgba(var(--accent-rgb), 0.1);
     }
 /* 响应式设计 */
     @media (max-width: 768px) {
@@ -256,7 +256,7 @@
             <h3 class="card-title">📤 导入备份</h3>
         </div>
         
-        <p style="color: #999; margin-bottom: 16px;">
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
             上传 JSON 格式的备份文件，选择导入模式（合并模式会保留现有数据，覆盖模式会先清空再导入）。
         </p>
 
@@ -266,29 +266,29 @@
             <div style="display: flex; gap: 16px;">
                 <label style="cursor: pointer;">
                     <input type="radio" name="importMode" value="merge" checked style="margin-right: 6px;">
-                    <span style="color: #ccc;">合并模式</span>
-                    <span style="color: #999; font-size: 13px; display: block;">（添加新数据，跳过重复 URL）</span>
+                    <span style="color: var(--text-muted);">合并模式</span>
+                    <span style="color: var(--text-muted); font-size: 13px; display: block;">（添加新数据，跳过重复 URL）</span>
                 </label>
                 <label style="cursor: pointer;">
                     <input type="radio" name="importMode" value="overwrite" style="margin-right: 6px;">
-                    <span style="color: #ccc;">覆盖模式</span>
-                    <span style="color: #999; font-size: 13px; display: block;">（清空现有数据，完全导入）</span>
+                    <span style="color: var(--text-muted);">覆盖模式</span>
+                    <span style="color: var(--text-muted); font-size: 13px; display: block;">（清空现有数据，完全导入）</span>
                 </label>
             </div>
         </div>
 
         <div class="import-area" id="importArea">
             <div class="icon" style="font-size: 48px; margin-bottom: 16px;">📁</div>
-            <p style="color: #999;">拖拽备份文件到此处，或点击选择文件</p>
+            <p style="color: var(--text-muted);">拖拽备份文件到此处，或点击选择文件</p>
             <input type="file" id="backupFile" accept=".json" style="display: none;">
             <button class="btn btn-secondary" onclick="document.getElementById('backupFile').click()" style="margin-top: 16px;">
                 选择文件
             </button>
         </div>
 
-        <div id="selectedFile" style="display: none; margin-top: 16px; padding: 16px; background: #1e1e2f; border-radius: 8px;">
+        <div id="selectedFile" style="display: none; margin-top: 16px; padding: 16px; background: var(--bg); border-radius: 8px;">
             <p style="margin: 0 0 12px 0;">已选择: <span id="fileName"></span></p>
-            <div style="margin-bottom: 12px; color: #999; font-size: 14px;">
+            <div style="margin-bottom: 12px; color: var(--text-muted); font-size: 14px;">
                 当前模式：<span id="importModeLabel">合并模式</span>
             </div>
 
@@ -416,36 +416,36 @@
         
         const modal = document.createElement('div');
         modal.style.cssText = `
-            background: #252532;
+            background: var(--bg-elevated);
             border-radius: 12px;
             padding: 24px;
             width: 400px;
             max-width: 90%;
-            color: #fff;
+            color: var(--text);
         `;
         
         modal.innerHTML = `
             <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 18px;">🔁 选择恢复模式</h3>
-            <p style="color: #999; margin-bottom: 16px;">请选择恢复模式：</p>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">请选择恢复模式：</p>
             
             <div style="margin-bottom: 24px;">
                 <label style="display: block; margin-bottom: 12px; cursor: pointer;">
                     <input type="radio" name="restoreMode" value="merge" checked style="margin-right: 8px;">
                     <span style="font-weight: 500;">合并模式</span>
-                    <span style="color: #999; display: block; margin-top: 4px; font-size: 14px;">添加备份中的数据，跳过重复 URL 的接口/导航</span>
+                    <span style="color: var(--text-muted); display: block; margin-top: 4px; font-size: 14px;">添加备份中的数据，跳过重复 URL 的接口/导航</span>
                 </label>
                 <label style="display: block; cursor: pointer;">
                     <input type="radio" name="restoreMode" value="overwrite" style="margin-right: 8px;">
-                    <span style="font-weight: 500; color: #ff6b6b;">覆盖模式</span>
-                    <span style="color: #999; display: block; margin-top: 4px; font-size: 14px;">先清空现有数据，再完全导入备份中的数据</span>
+                    <span style="font-weight: 500; color: var(--accent-hover);">覆盖模式</span>
+                    <span style="color: var(--text-muted); display: block; margin-top: 4px; font-size: 14px;">先清空现有数据，再完全导入备份中的数据</span>
                 </label>
             </div>
             
             <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                <button id="cancelBtn" style="padding: 8px 16px; border: 1px solid #444; background: transparent; color: #ddd; border-radius: 6px; cursor: pointer;">
+                <button id="cancelBtn" style="padding: 8px 16px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-muted); border-radius: 6px; cursor: pointer;">
                     取消
                 </button>
-                <button id="confirmBtn" style="padding: 8px 16px; background: #28a745; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;">
+                <button id="confirmBtn" style="padding: 8px 16px; background: var(--success); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 500;">
                     开始恢复
                 </button>
             </div>

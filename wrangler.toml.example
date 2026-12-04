@@ -1,0 +1,19 @@
+# Cloudflare Pages 配置示例
+# 用法: cp wrangler.toml.example wrangler.toml，然后把 database_id 换成自己的
+
+name = "audiovisual"
+compatibility_date = "2026-12-04"
+
+# Pages Functions 的静态资源目录（只有 favicon.ico，页面全部由 Worker 渲染）
+pages_build_output_dir = "public"
+
+# D1 数据库绑定，Worker 中通过 env.DB 访问
+[[d1_databases]]
+binding = "DB"
+database_name = "audiovisual"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# 管理员账号（密码请用 secret 设置，不要写在这里）
+[vars]
+ADMIN_USERNAME = "admin"
+ADMIN_EMAIL = "admin@example.com"

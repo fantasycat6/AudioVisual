@@ -18,7 +18,7 @@
     }
     
     .hero p {
-        color: #999;
+        color: var(--text-muted);
         font-size: 16px;
     }
     
@@ -29,7 +29,7 @@
     }
     
     .site-card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 16px;
         padding: 24px;
         transition: all 0.3s;
@@ -42,7 +42,7 @@
     .site-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-        border-color: #ff6768;
+        border-color: var(--accent);
     }
     
     .site-header {
@@ -58,13 +58,13 @@
     }
     
     .site-info h3 {
-        color: #fff;
+        color: var(--text);
         font-size: 18px;
         margin-bottom: 4px;
     }
     
     .site-info .site-url {
-        color: #666;
+        color: var(--text-muted);
         font-size: 13px;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -72,7 +72,7 @@
     }
     
     .site-description {
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
         line-height: 1.6;
     }
@@ -83,44 +83,44 @@
         align-items: center;
         margin-top: 16px;
         padding-top: 16px;
-        border-top: 1px solid #3a3a4a;
+        border-top: 1px solid var(--border);
     }
     
     .site-tag {
-        background-color: rgba(255, 103, 104, 0.1);
-        color: #ff6768;
+        background-color: rgba(var(--accent-rgb), 0.1);
+        color: var(--accent);
         padding: 4px 12px;
         border-radius: 20px;
         font-size: 12px;
     }
     
     .site-arrow {
-        color: #666;
+        color: var(--text-muted);
         font-size: 20px;
         transition: all 0.2s;
     }
     
     .site-card:hover .site-arrow {
-        color: #ff6768;
+        color: var(--accent);
         transform: translateX(4px);
     }
     
     .tips-card {
-        background-color: rgba(255, 103, 104, 0.1);
-        border: 1px solid rgba(255, 103, 104, 0.2);
+        background-color: rgba(var(--accent-rgb), 0.1);
+        border: 1px solid rgba(var(--accent-rgb), 0.2);
         border-radius: 12px;
         padding: 20px;
         margin-top: 32px;
     }
     
     .tips-card h3 {
-        color: #ff6768;
+        color: var(--accent);
         font-size: 16px;
         margin-bottom: 12px;
     }
     
     .tips-card p {
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
         line-height: 1.6;
     }

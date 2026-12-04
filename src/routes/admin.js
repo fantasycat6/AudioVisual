@@ -82,7 +82,7 @@ router.post('/users/:id/toggle-admin', (req, res) => {
     }
     
     const user = UserModel.toggleAdmin(userId);
-    res.json({ success: true, is_admin: user.is_admin === 1 });
+    res.json({ success: true, is_admin: !!user.is_admin });
 });
 
 // 重置用户密码
@@ -157,7 +157,7 @@ router.post('/apis/add', (req, res) => {
         id: api.id,
         name: api.name,
         url: api.url,
-        is_enabled: api.is_enabled === 1,
+        is_enabled: !!api.is_enabled,
         sort_order: api.sort_order
     }});
 });
@@ -179,7 +179,7 @@ router.put('/apis/:id', (req, res) => {
         id: api.id,
         name: api.name,
         url: api.url,
-        is_enabled: api.is_enabled === 1,
+        is_enabled: !!api.is_enabled,
         sort_order: api.sort_order
     }});
 });
@@ -195,7 +195,7 @@ router.delete('/apis/:id', (req, res) => {
 router.post('/apis/:id/toggle', (req, res) => {
     const apiId = parseInt(req.params.id);
     const api = ParseAPI.toggle(apiId);
-    res.json({ success: true, is_enabled: api.is_enabled === 1 });
+    res.json({ success: true, is_enabled: !!api.is_enabled });
 });
 
 // 保存拖拽排序
@@ -236,7 +236,7 @@ router.post('/drama-sites/add', (req, res) => {
         url: site.url,
         description: site.description,
         icon: site.icon,
-        is_enabled: site.is_enabled === 1,
+        is_enabled: !!site.is_enabled,
         sort_order: site.sort_order
     }});
 });
@@ -261,7 +261,7 @@ router.put('/drama-sites/:id', (req, res) => {
         url: site.url,
         description: site.description,
         icon: site.icon,
-        is_enabled: site.is_enabled === 1,
+        is_enabled: !!site.is_enabled,
         sort_order: site.sort_order
     }});
 });
@@ -277,7 +277,7 @@ router.delete('/drama-sites/:id', (req, res) => {
 router.post('/drama-sites/:id/toggle', (req, res) => {
     const siteId = parseInt(req.params.id);
     const site = DramaSite.toggle(siteId);
-    res.json({ success: true, is_enabled: site.is_enabled === 1 });
+    res.json({ success: true, is_enabled: !!site.is_enabled });
 });
 
 // ==================== 数据备份与导入 ====================
@@ -303,9 +303,11 @@ router.get('/backup/export', (req, res) => {
     }));
     
     const now = getChinaNow();
+    const p = n => String(n).padStart(2, '0');
     const backup = {
         version: '1.0',
-        exported_at: now.toISOString(),
+        // 与 create 接口保持一致：记录中国本地时间而不是 UTC 时间
+        exported_at: `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}T${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}+08:00`,
         exported_at_timezone: 'Asia/Shanghai',
         parse_apis: apis,
         drama_sites: sites
@@ -568,7 +570,7 @@ router.get('/backup/create', (req, res) => {
                 file_size_formatted: formatFileSize(jsonStr.length),
                 backup_type: 'manual',
                 description: '手动备份',
-                created_at: record ? record.created_at : getChinaNowStr(),
+                created_at: record ? record.created_at : formatChinaTime(new Date()),
                 created_at_formatted: formatChinaTime(record ? record.created_at : getChinaNow(), '%Y-%m-%d %H:%M:%S')
             }
         });
@@ -648,7 +650,7 @@ router.post('/backup/restore/:id', (req, res) => {
                 nextOrder++;
                 const isEnabled = item.is_enabled !== false;
                 const api = ParseAPI.create(item.name || '未命名', url, nextOrder, isEnabled);
-                if (api) imported.apis++;
+                if (api) { imported.apis++; existingUrls?.add(url); }
             }
         }
 
@@ -672,7 +674,7 @@ router.post('/backup/restore/:id', (req, res) => {
                 nextOrder++;
                 const isEnabled = item.is_enabled !== false;
                 const site = DramaSite.create(item.name || '未命名', url, item.description || '', item.icon || '🎬', nextOrder, isEnabled);
-                if (site) imported.sites++;
+                if (site) { imported.sites++; existingUrls?.add(url); }
             }
         }
 

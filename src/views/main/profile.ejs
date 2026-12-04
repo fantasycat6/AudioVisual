@@ -17,14 +17,14 @@
     .avatar {
         width: 80px;
         height: 80px;
-        background: linear-gradient(135deg, #ff6768 0%, #ff5252 100%);
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 32px;
         font-weight: bold;
-        color: #fff;
+        color: var(--text);
     }
     
     .profile-info h1 {
@@ -33,13 +33,13 @@
     }
     
     .profile-info p {
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
     }
     
     .profile-badge {
         display: inline-block;
-        background-color: #ff6768;
+        background-color: var(--accent);
         color: #fff;
         padding: 4px 12px;
         border-radius: 20px;
@@ -48,7 +48,7 @@
     }
     
     .card {
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 12px;
         padding: 24px;
         margin-bottom: 24px;
@@ -59,7 +59,7 @@
         font-weight: 600;
         margin-bottom: 20px;
         padding-bottom: 12px;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .info-grid {
@@ -75,12 +75,12 @@
     }
     
     .info-label {
-        color: #666;
+        color: var(--text-muted);
         font-size: 13px;
     }
     
     .info-value {
-        color: #fff;
+        color: var(--text);
         font-size: 15px;
     }
     
@@ -90,7 +90,7 @@
     
     .form-label {
         display: block;
-        color: #999;
+        color: var(--text-muted);
         font-size: 14px;
         margin-bottom: 8px;
     }
@@ -98,16 +98,16 @@
     .form-input {
         width: 100%;
         padding: 12px 16px;
-        background-color: #1e1e2f;
-        border: 1px solid #3a3a4a;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
         border-radius: 8px;
-        color: #fff;
+        color: var(--text);
         font-size: 14px;
     }
     
     .form-input:focus {
         outline: none;
-        border-color: #ff6768;
+        border-color: var(--accent);
     }
     
     .btn {
@@ -121,25 +121,25 @@
     }
     
     .btn-primary {
-        background-color: #ff6768;
+        background-color: var(--accent);
         color: #fff;
     }
     
     .btn-primary:hover {
-        background-color: #ff5252;
+        background-color: var(--accent-hover);
     }
     
     .btn-danger {
-        background-color: #dc3545;
+        background-color: var(--danger);
         color: #fff;
     }
     
     .btn-danger:hover {
-        background-color: #c82333;
+        background-color: var(--danger-hover);
     }
     
     .api-key-display {
-        background-color: #1e1e2f;
+        background-color: var(--bg);
         border-radius: 8px;
         padding: 16px;
         margin-top: 12px;
@@ -147,11 +147,11 @@
     
     .api-key-value {
         font-family: monospace;
-        color: #ff6768;
+        color: var(--accent);
         word-break: break-all;
         font-size: 13px;
         padding: 12px;
-        background-color: #252532;
+        background-color: var(--bg-elevated);
         border-radius: 6px;
         margin-bottom: 12px;
     }
@@ -174,17 +174,17 @@
     .logs-table th, .logs-table td {
         padding: 12px;
         text-align: left;
-        border-bottom: 1px solid #3a3a4a;
+        border-bottom: 1px solid var(--border);
     }
     
     .logs-table th {
-        color: #666;
+        color: var(--text-muted);
         font-weight: 500;
         font-size: 13px;
     }
     
     .logs-table tr:hover {
-        background-color: #2a2a3a;
+        background-color: var(--bg-hover);
     }
     
     .status-badge {
@@ -195,13 +195,13 @@
     }
     
     .status-success {
-        background-color: rgba(40, 167, 69, 0.2);
-        color: #5cdb7a;
+        background-color: var(--success-soft);
+        color: var(--success-text);
     }
     
     .status-failed {
         background-color: rgba(220, 53, 69, 0.2);
-        color: #ff6b7a;
+        color: var(--danger);
     }
     
     .password-wrapper {
@@ -215,13 +215,13 @@
         transform: translateY(-50%);
         background: none;
         border: none;
-        color: #666;
+        color: var(--text-muted);
         cursor: pointer;
         padding: 4px;
     }
     
     .password-toggle:hover {
-        color: #ff6768;
+        color: var(--accent);
     }
     
     .form-input-wrapper {
@@ -250,13 +250,13 @@
         transition: all 0.3s;
     }
     
-    .password-strength-bar.weak { width: 33%; background: #dc3545; }
-    .password-strength-bar.medium { width: 66%; background: #ffc107; }
-    .password-strength-bar.strong { width: 100%; background: #28a745; }
+    .password-strength-bar.weak { width: 33%; background: var(--danger); }
+    .password-strength-bar.medium { width: 66%; background: var(--warning); }
+    .password-strength-bar.strong { width: 100%; background: var(--success); }
     
     .strength-text {
         font-size: 12px;
-        color: #666;
+        color: var(--text-muted);
         margin-top: 4px;
     }
     
@@ -265,11 +265,11 @@
         margin-top: 4px;
     }
     
-    .password-match.match { color: #28a745; }
-    .password-match.mismatch { color: #dc3545; }
+    .password-match.match { color: var(--success); }
+    .password-match.mismatch { color: var(--danger); }
     
     .error-text {
-        color: #dc3545;
+        color: var(--danger);
         font-size: 12px;
         margin-top: 4px;
     }
@@ -379,7 +379,7 @@
     
     <div class="card">
         <h2 class="card-title">API Key</h2>
-        <p style="color: #999; font-size: 14px; margin-bottom: 12px;">
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 12px;">
             使用 API Key 可以无需登录即可调用解析接口，适合程序化调用场景。
         </p>
         
@@ -395,7 +395,7 @@
                     <button class="btn btn-primary btn-sm" onclick="copyApiKey()">复制</button>
                     <button class="btn btn-danger btn-sm" onclick="revokeApiKey()">撤销</button>
                 </div>
-                <p style="color: #666; font-size: 12px; margin-top: 12px;">
+                <p style="color: var(--text-muted); font-size: 12px; margin-top: 12px;">
                     创建时间：<%= user.api_key_created_at ? formatChinaTime(user.api_key_created_at, '%Y-%m-%d %H:%M') : '未知' %>
                 </p>
             </div>
@@ -408,7 +408,7 @@
     <div class="card">
         <h2 class="card-title">
             调用记录
-            <span id="logsStats" style="font-size: 13px; font-weight: normal; color: #666; margin-left: 12px;"></span>
+            <span id="logsStats" style="font-size: 13px; font-weight: normal; color: var(--text-muted); margin-left: 12px;"></span>
         </h2>
         
         <div class="logs-container" id="logsContainer">
@@ -440,12 +440,12 @@
                 <button class="btn btn-secondary btn-sm" id="nextPageBtn" onclick="goToPage(currentPage + 1)">下一页</button>
                 <button class="btn btn-secondary btn-sm" id="lastPageBtn" onclick="goToPage(totalPages)">末页</button>
                 <span style="margin-left: 12px;">跳转到</span>
-                <input type="number" id="jumpPageInput" min="1" style="width: 60px; padding: 4px 8px; background: #1e1e2f; border: 1px solid #3a3a4a; border-radius: 4px; color: #fff; text-align: center;" onkeypress="if(event.key==='Enter') goToPage(parseInt(this.value))">
+                <input type="number" id="jumpPageInput" min="1" style="width: 60px; padding: 4px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text); text-align: center;" onkeypress="if(event.key==='Enter') goToPage(parseInt(this.value))">
                 <span>页</span>
             </div>
         </div>
         
-        <p id="noLogsMessage" style="color: #666; text-align: center; padding: 20px; display: none;">暂无调用记录</p>
+        <p id="noLogsMessage" style="color: var(--text-muted); text-align: center; padding: 20px; display: none;">暂无调用记录</p>
     </div>
 </div>
 
@@ -456,7 +456,7 @@
         max-height: 400px;
         border-radius: 8px;
         scrollbar-width: thin;
-        scrollbar-color: #3a3a4a #1e1e2f;
+        scrollbar-color: var(--border-strong) var(--bg);
     }
     
     .logs-container::-webkit-scrollbar {
@@ -465,21 +465,21 @@
     }
     
     .logs-container::-webkit-scrollbar-track {
-        background: #1e1e2f;
+        background: var(--bg);
         border-radius: 4px;
     }
     
     .logs-container::-webkit-scrollbar-thumb {
-        background: #3a3a4a;
+        background: var(--border-strong);
         border-radius: 4px;
     }
     
     .logs-container::-webkit-scrollbar-thumb:hover {
-        background: #4a4a5a;
+        background: var(--border-strong);
     }
     
     .logs-container::-webkit-scrollbar-corner {
-        background: #1e1e2f;
+        background: var(--bg);
     }
     
     .video-url-cell {
@@ -502,7 +502,7 @@
     }
 
     .video-url-cell::-webkit-scrollbar-thumb {
-        background: #3a3a4a;
+        background: var(--border-strong);
         border-radius: 2px;
     }
     
@@ -512,13 +512,13 @@
         align-items: center;
         margin-top: 16px;
         padding-top: 16px;
-        border-top: 1px solid #3a3a4a;
+        border-top: 1px solid var(--border);
         flex-wrap: wrap;
         gap: 12px;
     }
     
     .pagination-info {
-        color: #999;
+        color: var(--text-muted);
         font-size: 13px;
     }
     
@@ -538,12 +538,12 @@
     }
     
     .page-numbers button.active {
-        background-color: #ff6768;
-        border-color: #ff6768;
+        background-color: var(--accent);
+        border-color: var(--accent);
     }
     
     .page-ellipsis {
-        color: #666;
+        color: var(--text-muted);
         padding: 0 4px;
     }
     

@@ -68,7 +68,7 @@ router.post('/login', [
         req.session.save((err) => {
             if (err) {
                 console.error('Session保存失败:', err);
-                if (req.accepts('json') || req.xhr) {
+                if (req.accepts('json') || req.headers['content-type']?.includes('application/json')) {
                     return res.status(500).json({ success: false, message: '服务器内部错误' });
                 } else {
                     req.flash = req.flash || {};
@@ -207,7 +207,7 @@ router.post('/register', [
         console.log(`[INFO] 用户 ${username} 成为管理员`);
     }
 
-    if (req.accepts('json') || req.xhr) {
+    if (req.accepts('json') || req.headers['content-type']?.includes('application/json')) {
         return res.json({ 
             success: true, 
             message: '注册成功，请登录',

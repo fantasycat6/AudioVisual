@@ -13,11 +13,38 @@
 - **主分支 (main/master)**: Python Flask 版本
 - **当前分支 (nodejs)**: Node.js + Express 版本 ⬅️
 
+## ☁️ Cloudflare Pages + D1 支持
+
+除本地 Node.js / PM2 部署外，项目已适配 **Cloudflare Pages Functions + D1** 无服务器部署：
+
+```bash
+npm install
+npm run build:cf          # 预编译 EJS 模板并生成 functions/[[path]].js
+npx wrangler pages deploy public --project-name audiovisual
+```
+
+通过 GitHub 自动部署时，在 Cloudflare Pages 构建设置中填写：
+
+| 设置项 | 值 |
+|---|---|
+| 构建命令 | `npm install && npm run build:cf` |
+| 构建输出目录 | `public` |
+| `NODE_VERSION` | `20` |
+| 分支 | `nodejs` |
+
+`worker/templates.generated.js` 与 `functions/[[path]].js` 是构建产物，已加入 `.gitignore`，由构建命令自动生成。完整配置、D1 绑定、密钥设置与迁移步骤见 [CLOUDFLARE.md](CLOUDFLARE.md)。
+
 ## ✅ 项目状态
 
 **🎉 生产就绪** - 所有核心功能已实现并通过测试，可部署到生产环境
 
-### 最新更新 (2026-04-07)
+### 最新更新 (2026-12-04)
+- ✅ **多主题系统** - 5 套主题（浅色/深色/海洋/森林/暮紫），默认浅色，一键切换并本地持久化
+- ✅ **个性化背景图** - 支持自定义背景图片 URL，默认使用 wetab.link 壁纸，一键恢复默认
+- ✅ **界面重构** - 统一 CSS 变量设计系统，导航栏、卡片、表单、表格、按钮全面重做，清晰整洁
+- ✅ Cloudflare Pages + D1 部署支持（详见 [CLOUDFLARE.md](CLOUDFLARE.md)）
+
+### 历史更新 (2026-04-07)
 - ✅ 修复登录功能的 Session 和 Flash 机制问题
 - ✅ 修复登出时的空值访问错误
 - ✅ 优化异步控制流，消除重复响应错误
@@ -33,6 +60,14 @@
 - 🔐 **会话管理** - 支持"记住我"功能，Session 持久化
 - 📱 **响应式设计** - 适配桌面和移动端浏览器
 - ⚡ **性能优化** - 数据库查询优化，UI 改进
+- 🎨 **多主题外观** - 5 套主题 + 自定义背景图片，页面右下角「外观设置」按钮即可切换，偏好保存在浏览器本地
+
+### 🎨 主题与背景图片
+点击页面右下角的调色板按钮打开「外观设置」面板：
+- **主题风格**：浅色（默认）、深色、海洋、森林、暮紫，共 5 套；切换即时生效并保存到 localStorage
+- **背景图片**：填入任意图片直链后点击「应用背景」；留空并应用则关闭背景图，使用纯色背景
+- **恢复默认**：一键还原为默认壁纸 `https://static.wetab.link/user-wallpaper/zh/647c84a0c3d4c5ad73032b0a/647c84a0c3d4c5ad73032b0a.jpg`
+- 主题偏好按浏览器本地存储，不影响其他用户，也无需服务端配置；视频全屏播放页固定使用深色以保证观看体验
 
 ## 📦 快速开始
 
@@ -50,22 +85,30 @@ cd AudioVisual
 ### 2. 安装依赖
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 3. 配置环境变量
 
-复制 `.env.example` 为 `.env` 并修改配置：
+复制 `.env.example` 为 `.env` 并修改配置（`.env` 不会提交到仓库）：
 
 ```env
-PORT=5010
+PORT=5000
 NODE_ENV=production
+TZ=Asia/Shanghai
 SESSION_SECRET=your-secure-secret-key-here-change-this-min-32-chars
+DB_PATH=./data/audiovisual.db
 
-# (可选) 设置初始管理员账号
+# (可选) 设置初始管理员账号；留空时第一个注册用户自动成为管理员
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=your-strong-password-here
 ADMIN_EMAIL=admin@example.com
+```
+
+生成强 `SESSION_SECRET`：
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
 ⚠️ **重要**：生产环境务必将 `SESSION_SECRET` 替换为至少32位的强密码！
@@ -83,33 +126,41 @@ npm start
 pm2 start src/app.js --name "audiovisual-web"
 ```
 
-访问 http://localhost:5010
+访问 http://localhost:5000
 
 ## 📁 目录结构
 
 ```
 AudioVisual/
-├── src/
-│   ├── app.js              # 主应用入口
-│   ├── db.js               # SQLite 数据库模块
-│   ├── routes/
-│   │   ├── auth.js         # 认证路由 (登录/注册/登出)
-│   │   ├── main.js         # 主页面路由
-│   │   └── admin.js        # 管理后台路由
-│   ├── middleware/
-│   │   └── auth.js         # 认证中间件
-│   └── views/              # EJS 模板文件
-│       ├── auth/           # 认证页面
-│       ├── main/           # 主页面
-│       ├── admin/          # 管理后台
-│       └── partials/       # 公共组件
-├── data/                   # 数据存储目录
-│   └── audiovisual.db      # SQLite 数据库
-├── backup/                 # 备份文件存储
-├── public/                 # 静态资源
-├── .env.example            # 环境变量示例
-├── package.json            # 项目配置
-└── README.md               # 项目说明
+├── src/                     # 本地 Express 运行时
+│   ├── app.js               # 主应用入口
+│   ├── db.js                # SQLite (sql.js) 数据层
+│   ├── routes/              # auth / main / admin 路由
+│   ├── middleware/auth.js   # 认证与管理员鉴权
+│   └── views/               # EJS 模板（与云端共用）
+│       ├── auth/            # 登录、注册
+│       ├── main/            # 首页、解析、文档、个人中心等
+│       ├── admin/           # 管理后台各页面
+│       └── partials/        # header、theme 等公共组件
+├── worker/                  # Cloudflare Pages Functions 运行时
+│   ├── index.js             # 路由入口（HTTP / 鉴权 / 页面 / API）
+│   ├── db.js                # D1 数据层，首次请求自动建表
+│   ├── session.js           # HMAC 签名 Cookie 会话
+│   ├── utils.js             # 工具函数
+│   └── templates.generated.js  # [生成] EJS 预编译模板
+├── functions/[[path]].js    # [生成] Pages Functions 部署产物
+├── scripts/                 # 构建、测试与历史迁移脚本
+│   ├── build-cloudflare.js  # 生成 Worker 产物
+│   ├── test-cloudflare.js   # 模拟 D1 的端到端测试
+│   └── apply-theme-vars.js / fix-button-text.js  # 历史样式迁移
+├── data/                    # [本地] SQLite 数据库（不提交）
+├── backup/                  # [本地] 备份文件（不提交）
+├── public/                  # 静态资源（favicon.ico）
+├── .env.example             # 环境变量示例
+├── wrangler.toml.example    # Cloudflare 配置示例
+├── schema.sql               # D1 表结构（供手动初始化参考）
+├── CLOUDFLARE.md            # Cloudflare 部署指南
+└── README.md                # 项目说明
 ```
 
 ## 🔌 API 接口文档
@@ -150,16 +201,16 @@ GET /api/drama-sites?api_key={your_key}
 
 ## 🛠️ 技术栈
 
-| 类别 | 技术 |
-|------|------|
-| **运行时** | Node.js 18+ |
-| **Web框架** | Express.js 4.x |
-| **模板引擎** | EJS (Embedded JavaScript) |
-| **数据库** | SQLite (sql.js - 纯JavaScript实现) |
-| **认证** | express-session + API Key |
-| **Session存储** | MemoryStore (开发/测试) |
-| **前端框架** | Bootstrap 5 |
-| **代码规范** | ESLint |
+| 类别 | 本地版 | Cloudflare 版 |
+|------|--------|---------------|
+| **运行时** | Node.js 18+ | Pages Functions (Workers) |
+| **Web 框架** | Express.js 4.x | 原生 `fetch` + Request/Response |
+| **模板引擎** | EJS 运行时渲染 | EJS 构建期预编译 |
+| **数据库** | SQLite (sql.js) | D1 (`env.DB`) |
+| **认证** | express-session + API Key | HMAC 签名 Cookie + API Key |
+| **Session 存储** | MemoryStore（重启失效） | 签名 Cookie（无服务端状态） |
+| **样式** | 自定义 CSS 变量设计系统 + 多主题 | 同左（纯客户端） |
+| **构建/测试** | — | esbuild / `npm run test:cf` |
 
 ## 🚀 生产部署
 
@@ -185,7 +236,7 @@ server {
     server_name your-domain.com;
     
     location / {
-        proxy_pass http://127.0.0.1:5010;
+        proxy_pass http://127.0.0.1:5000;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -195,6 +246,17 @@ server {
 }
 ```
 
+### Cloudflare Pages + D1（GitHub 自动部署）
+
+1. 在 Cloudflare 创建 Pages 项目并连接本仓库的 `nodejs` 分支。
+2. 构建设置：构建命令 `npm install && npm run build:cf`，输出目录 `public`，环境变量 `NODE_VERSION=20`。
+3. 创建 D1 数据库，把 `wrangler.toml.example` 的配置合并到 Pages 项目的 D1 绑定（binding 名必须为 `DB`）。
+4. 在 Pages 项目设置中添加密钥 `SESSION_SECRET`、`ADMIN_PASSWORD`；`ADMIN_USERNAME`、`ADMIN_EMAIL` 可放在 `wrangler.toml` 的 `[vars]` 中。
+5. 首次打开站点会自动建表并写入默认解析接口与影视导航，无需手动执行 SQL。
+6. 修改任何 `.ejs` 模板后需重新构建（提交后 Pages 会自动构建）；生成文件不入库。
+
+详见 [CLOUDFLARE.md](CLOUDFLARE.md)。
+
 ### Docker 部署 (可选)
 
 ```dockerfile
@@ -203,14 +265,14 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --only=production
 COPY . .
-EXPOSE 5010
+EXPOSE 5000
 CMD ["node", "src/app.js"]
 ```
 
 ## ⚠️ 安全建议
 
 1. **修改默认配置**
-   - 更换默认端口 (5010)
+   - 更换默认端口 (5000)
    - 设置强 SESSION_SECRET (至少32位随机字符)
    - 配置强密码的管理员账号
 
@@ -229,11 +291,11 @@ CMD ["node", "src/app.js"]
 
 ```bash
 # Windows
-netstat -ano | findstr :5010
+netstat -ano | findstr :5000
 taskkill /F /PID [PID]
 
 # Linux/macOS
-lsof -i :5010
+lsof -i :5000
 kill -9 [PID]
 ```
 
@@ -254,6 +316,12 @@ mv data/audiovisual-new.db data/audiovisual.db
 开发环境使用内存存储 Session，服务器重启后会丢失登录状态。如需持久化，可配置数据库存储或 Redis。
 
 ## 📝 更新日志
+
+### 2026-12-04
+- ✨ 新增 Cloudflare Pages + D1 部署支持，本地 Node 版与云端版共用模板和业务语义
+- ✨ 新增 5 套主题与自定义背景图片，全站 UI 按 CSS 变量设计系统重构
+- 🔧 修复 `is_enabled` / `is_admin` 布尔比较、flash 调用、时区格式化与 SQL 参数拼接等问题
+- 🔧 完善 `.gitignore`、`.env.example` 与部署文档，提交 `package-lock.json`
 
 ### 2026-04-07
 - 🔧 修复登录功能的 Session 保存和 Flash 机制
@@ -287,5 +355,5 @@ mv data/audiovisual-new.db data/audiovisual.db
 ---
 
 **项目维护**: fantasycat6  
-**最后更新**: 2026年4月7日  
-**版本**: v1.0.0-nodejs
+**最后更新**: 2026年12月4日  
+**版本**: v1.1.0-nodejs

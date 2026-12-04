@@ -33,7 +33,7 @@ router.get('/api/apis', apiKeyOrLoginRequired, (req, res) => {
         id: api.id,
         name: api.name,
         url: api.url,
-        is_enabled: api.is_enabled === 1,
+        is_enabled: !!api.is_enabled,
         sort_order: api.sort_order
     })));
 });
@@ -47,7 +47,7 @@ router.get('/api/drama-sites', apiKeyOrLoginRequired, (req, res) => {
         url: site.url,
         description: site.description,
         icon: site.icon,
-        is_enabled: site.is_enabled === 1,
+        is_enabled: !!site.is_enabled,
         sort_order: site.sort_order
     })));
 });
@@ -227,7 +227,7 @@ router.get('/api/parse/quick', apiKeyOrLoginRequired, (req, res) => {
             id: api.id,
             name: api.name,
             url: api.url,
-            is_enabled: api.is_enabled === 1,
+            is_enabled: !!api.is_enabled,
             sort_order: api.sort_order
         }))
     });
