@@ -106,10 +106,21 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             box-shadow: var(--shadow-lg);
-            display: none;
+            /* 使用 opacity + visibility + transform 代替 display 切换，避免布局重排；
+               只用垂直位移，杜绝 translateX 溢出视口引发滚动条闪烁（页面抖动） */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            pointer-events: none;
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
             z-index: 950;
         }
-        .user-dropdown.open { display: block; animation: slideIn 0.16s ease; }
+        .user-dropdown.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
         .user-dropdown a {
             display: flex; align-items: center; gap: 10px;
             padding: 9px 11px;
