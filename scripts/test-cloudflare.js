@@ -137,7 +137,8 @@ async function main() {
 
     res = await call('/api/apis');
     const apis = await res.json();
-    assert(Array.isArray(apis) && apis.length === 15, `默认解析接口初始化完成（${apis.length} 条）`);
+    assert(Array.isArray(apis) && apis.length === 1, `默认仅返回启用的解析接口（${apis.length} 条）`);
+    assert(apis[0].name === '冰豆解析', '默认仅启用冰豆解析');
     assert(apis[0].is_enabled === true, 'is_enabled 为布尔值');
 
     console.log('4) API Key 外部调用');

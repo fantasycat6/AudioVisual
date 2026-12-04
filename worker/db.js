@@ -93,8 +93,8 @@ async function initialize(env) {
     if (!apiCount || !apiCount.c) {
         for (const api of DEFAULT_APIS) {
             await db.prepare(
-                'INSERT INTO parse_apis (name, url, sort_order, is_enabled, created_at) VALUES (?, ?, ?, 1, ?)'
-            ).bind(api.name, api.url, api.sort_order, chinaNowStr()).run();
+                'INSERT INTO parse_apis (name, url, sort_order, is_enabled, created_at) VALUES (?, ?, ?, ?, ?)'
+            ).bind(api.name, api.url, api.sort_order, api.is_enabled ? 1 : 0, chinaNowStr()).run();
         }
     }
 
@@ -102,8 +102,8 @@ async function initialize(env) {
     if (!siteCount || !siteCount.c) {
         for (const site of DEFAULT_DRAMA_SITES) {
             await db.prepare(
-                'INSERT INTO drama_sites (name, url, description, icon, sort_order, is_enabled, created_at) VALUES (?, ?, ?, ?, ?, 1, ?)'
-            ).bind(site.name, site.url, site.description, site.icon, site.sort_order, chinaNowStr()).run();
+                'INSERT INTO drama_sites (name, url, description, icon, sort_order, is_enabled, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+            ).bind(site.name, site.url, site.description, site.icon, site.sort_order, site.is_enabled ? 1 : 0, chinaNowStr()).run();
         }
     }
 
@@ -119,28 +119,27 @@ async function initialize(env) {
 }
 
 const DEFAULT_APIS = [
-    { name: '虾米视频解析', url: 'https://jx.xmflv.com/?url=', sort_order: 1 },
-    { name: '七七云解析', url: 'https://jx.77flv.cc/?url=', sort_order: 2 },
-    { name: 'Player-JY', url: 'https://jx.playerjy.com/?url=', sort_order: 3 },
-    { name: '789解析', url: 'https://jiexi.789jiexi.icu:4433/?url=', sort_order: 4 },
-    { name: '极速解析', url: 'https://jx.2s0.cn/player/?url=', sort_order: 5 },
-    { name: '冰豆解析', url: 'https://bd.jx.cn/?url=', sort_order: 6 },
-    { name: '973解析', url: 'https://jx.973973.xyz/?url=', sort_order: 7 },
-    { name: 'CK', url: 'https://www.ckplayer.vip/jiexi/?url=', sort_order: 8 },
-    { name: '七哥解析', url: 'https://jx.nnxv.cn/tv.php?url=', sort_order: 9 },
-    { name: '夜幕', url: 'https://www.yemu.xyz/?url=', sort_order: 10 },
-    { name: '盘古', url: 'https://www.pangujiexi.com/jiexi/?url=', sort_order: 11 },
-    { name: 'playm3u8', url: 'https://www.playm3u8.cn/jiexi.php?url=', sort_order: 12 },
-    { name: '芒果TV1', url: 'https://video.isyour.love/player/getplayer?url=', sort_order: 13 },
-    { name: '芒果TV2', url: 'https://im1907.top/?jx=', sort_order: 14 },
-    { name: 'HLS解析', url: 'https://jx.hls.one/?url=', sort_order: 15 }
+    { name: '虾米视频解析', url: 'https://jx.xmflv.com/?url=', sort_order: 1, is_enabled: false },
+    { name: '七七云解析', url: 'https://jx.77flv.cc/?url=', sort_order: 2, is_enabled: false },
+    { name: 'Player-JY', url: 'https://jx.playerjy.com/?url=', sort_order: 3, is_enabled: false },
+    { name: '789解析', url: 'https://jiexi.789jiexi.icu:4433/?url=', sort_order: 4, is_enabled: false },
+    { name: '极速解析', url: 'https://jx.2s0.cn/player/?url=', sort_order: 5, is_enabled: false },
+    { name: '冰豆解析', url: 'https://bd.jx.cn/?url=', sort_order: 6, is_enabled: true },
+    { name: '973解析', url: 'https://jx.973973.xyz/?url=', sort_order: 7, is_enabled: false },
+    { name: 'CK', url: 'https://www.ckplayer.vip/jiexi/?url=', sort_order: 8, is_enabled: false },
+    { name: '七哥解析', url: 'https://jx.nnxv.cn/tv.php?url=', sort_order: 9, is_enabled: false },
+    { name: '夜幕', url: 'https://www.yemu.xyz/?url=', sort_order: 10, is_enabled: false },
+    { name: '盘古', url: 'https://www.pangujiexi.com/jiexi/?url=', sort_order: 11, is_enabled: false },
+    { name: 'playm3u8', url: 'https://www.playm3u8.cn/jiexi.php?url=', sort_order: 12, is_enabled: false },
+    { name: '芒果TV1', url: 'https://video.isyour.love/player/getplayer?url=', sort_order: 13, is_enabled: false },
+    { name: '芒果TV2', url: 'https://im1907.top/?jx=', sort_order: 14, is_enabled: false },
+    { name: 'HLS解析', url: 'https://jx.hls.one/?url=', sort_order: 15, is_enabled: false }
 ];
 
 const DEFAULT_DRAMA_SITES = [
-    { name: '影巢movie', url: 'https://www.movie1080.xyz/', description: '高清影视资源，美日韩剧优选', icon: '🎬', sort_order: 1 },
-    { name: '猴影工坊', url: 'https://monkey-flix.com/', description: 'Netflix同步资源，猴影精选', icon: '🐒', sort_order: 2 },
-    { name: '茉小影', url: 'https://www.letu.me/', description: '小清新影视导航，资源丰富', icon: '🌸', sort_order: 3 },
-    { name: '网飞猫', url: 'https://www.ncat21.com/', description: '网飞猫影视，追剧首选', icon: '🐱', sort_order: 4 }
+    { name: '影巢movie', url: 'https://www.movie1080.xyz/', description: '高清影视资源，美日韩剧优选', icon: '🎬', sort_order: 1, is_enabled: true },
+    { name: '猴影工坊', url: 'https://monkey-flix.com/', description: 'Netflix同步资源，猴影精选', icon: '🐒', sort_order: 2, is_enabled: true },
+    { name: '网飞猫', url: 'https://www.ncat21.com/', description: '网飞猫影视，追剧首选', icon: '🐱', sort_order: 3, is_enabled: true }
 ];
 
 function toUser(row) {
@@ -206,6 +205,9 @@ function createModels(env) {
         async updatePassword(id, password) {
             return run('UPDATE users SET password_hash = ? WHERE id = ?', [bcrypt.hashSync(password, 10), id]);
         },
+        async updateEmail(id, email) {
+            return run('UPDATE users SET email = ? WHERE id = ?', [email, id]);
+        },
         async generateApiKey(id) {
             const bytes = new Uint8Array(32);
             crypto.getRandomValues(bytes);
@@ -217,7 +219,7 @@ function createModels(env) {
             return run('UPDATE users SET api_key = NULL, api_key_created_at = NULL WHERE id = ?', [id]);
         },
         async findAll() {
-            return (await all('SELECT * FROM users ORDER BY created_at DESC')).map(toUser);
+            return (await all('SELECT * FROM users ORDER BY id ASC')).map(toUser);
         },
         async toggleAdmin(id) {
             await run('UPDATE users SET is_admin = CASE WHEN is_admin = 1 THEN 0 ELSE 1 END WHERE id = ?', [id]);

@@ -345,6 +345,17 @@
     </div>
     
     <div class="card">
+        <h2 class="card-title">修改邮箱</h2>
+        <form id="emailForm">
+            <div class="form-group">
+                <label class="form-label" for="emailInput">邮箱地址</label>
+                <input type="email" name="email" id="emailInput" class="form-input" value="<%= user.email %>" required>
+            </div>
+            <button type="submit" class="btn btn-primary">保存邮箱</button>
+        </form>
+    </div>
+
+    <div class="card">
         <h2 class="card-title">修改密码</h2>
         <form id="passwordForm">
             <div class="form-group">
@@ -832,6 +843,28 @@
         }
     });
     
+    // 修改邮箱
+    document.getElementById('emailForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        try {
+            const response = await fetch('/profile/change-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert(result.message || '邮箱修改成功');
+                location.reload();
+            } else {
+                alert(result.message || '修改失败');
+            }
+        } catch (error) {
+            alert('请求失败');
+        }
+    });
+
     // 生成 API Key
     async function generateApiKey() {
         try {

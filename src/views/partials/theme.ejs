@@ -355,6 +355,7 @@
     var KEY_THEME = 'av_theme';
     var KEY_BG = 'av_bg_url';
     var DEFAULT_BG = 'https://static.wetab.link/user-wallpaper/zh/647c84a0c3d4c5ad73032b0a/647c84a0c3d4c5ad73032b0a.jpg';
+    var FALLBACK_BG = '/wallpapers/default.jpg';
     var THEMES = ['light', 'dark', 'ocean', 'forest', 'dusk'];
 
     function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
@@ -364,16 +365,41 @@
         document.documentElement.setAttribute('data-theme', THEMES.indexOf(theme) >= 0 ? theme : 'light');
     }
 
+    function cssUrl(url) {
+        return 'url("' + String(url).replace(/\\/g, '\\\\').replace(/"/g, '%22').replace(/\(/g, '%28').replace(/\)/g, '%29') + '")';
+    }
+
     function applyBg(url) {
         var veil = 'linear-gradient(var(--bg-veil), var(--bg-veil))';
-        var value = url ? veil + ', url("' + url.replace(/"/g, '%22') + '")' : 'none';
+        var value = url ? veil + ', ' + cssUrl(url) : 'none';
         document.documentElement.style.setProperty('--bg-image', value);
+    }
+
+    /* 外链壁纸可能加载失败（网络/墙/CDN），失败时自动回退到项目内置的本地副本 */
+    var bgToken = 0;
+    function resolveBg(url, onFallback) {
+        if (!url) { applyBg(''); return; }
+        var token = ++bgToken;
+        var img = new Image();
+        img.onload = function () { if (token === bgToken) applyBg(url); };
+        img.onerror = function () {
+            if (token !== bgToken) return;
+            if (url === FALLBACK_BG) { applyBg(''); return; }
+            var fallback = new Image();
+            fallback.onload = function () { if (token === bgToken) applyBg(FALLBACK_BG); };
+            fallback.onerror = function () { if (token === bgToken) applyBg(''); };
+            fallback.src = FALLBACK_BG;
+            if (onFallback) onFallback();
+        };
+        img.src = url;
     }
 
     var savedTheme = read(KEY_THEME) || 'light';
     var savedBg = read(KEY_BG);
     applyTheme(savedTheme);
-    applyBg(savedBg === null ? DEFAULT_BG : savedBg);
+    var initialBg = savedBg === null ? DEFAULT_BG : savedBg;
+    applyBg(initialBg);
+    resolveBg(initialBg);
 
     /* 挂载外观切换器 */
     function mount() {
@@ -409,7 +435,7 @@
         html += '<div class="av-bg-actions"><button type="button" id="av-bg-apply">应用背景</button>' +
             '<button type="button" id="av-bg-default">恢复默认</button></div>';
         html += '<div id="av-bg-status"></div>';
-        html += '<div class="av-hint">默认壁纸来自 wetab.link。可填入任意图片直链；留空并应用则关闭背景图。</div>';
+        html += '<div class="av-hint">默认壁纸来自 wetab.link，外链不可用时自动使用本地副本。可填入任意图片直链；留空并应用则关闭背景图。</div>';
         panel.innerHTML = html;
 
         document.body.appendChild(fab);
@@ -445,13 +471,16 @@
             var url = document.getElementById('av-bg-input').value.trim();
             applyBg(url);
             write(KEY_BG, url);
-            status(url ? '背景已应用' : '已关闭背景图片');
+            if (!url) { status('已关闭背景图片'); return; }
+            resolveBg(url, function () { status('图片加载失败，已使用本地默认壁纸'); });
+            status('背景已应用');
         });
 
         document.getElementById('av-bg-default').addEventListener('click', function () {
             document.getElementById('av-bg-input').value = DEFAULT_BG;
             applyBg(DEFAULT_BG);
             write(KEY_BG, DEFAULT_BG);
+            resolveBg(DEFAULT_BG, function () { status('外链不可用，已使用本地默认壁纸'); });
             status('已恢复默认壁纸');
         });
 

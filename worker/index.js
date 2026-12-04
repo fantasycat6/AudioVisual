@@ -326,23 +326,31 @@ route('GET', '/api/parse/smart', smartParseAuth, async ctx => {
         const api = apis[idx];
         triedApis.push({ id: api.id, name: api.name, url: api.url, index: idx });
         try {
-            const probeUrl = (api.url.startsWith('http') ? api.url : 'https://' + api.url).split('?')[0];
+            // 直接探测解析地址本身，避免首页可达但解析失败被误判为成功
+            const baseUrl = api.url.startsWith('http') ? api.url : 'https://' + api.url;
+            const probeUrl = baseUrl + encodeURIComponent(videoUrl);
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 5000);
             let response;
             try {
                 response = await fetch(probeUrl, {
-                    method: 'HEAD',
-                    redirect: 'manual',
-                    signal: controller.signal
+                    method: 'GET',
+                    redirect: 'follow',
+                    signal: controller.signal,
+                    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AudioVisual/1.0)' }
                 });
             } finally {
                 clearTimeout(timer);
             }
-            if (response.status < 500) {
-                successApi = api;
-                break;
+            if (response.status < 400) {
+                const body = (await response.text()).slice(0, 2000);
+                const failed = /解析失败|播放地址获取失败|视频不存在|video not found/i.test(body);
+                if (!failed) {
+                    successApi = api;
+                    break;
+                }
             }
+            console.log(`[解析] 接口 ${api.name} 未返回有效结果`);
         } catch (error) {
             console.log(`[解析] 接口 ${api.name} 不可达: ${error.message}`);
         }
@@ -450,6 +458,24 @@ route('POST', '/profile/change-password', requireApiOrLogin, async ctx => {
     }
     await ctx.models.UserModel.updatePassword(ctx.user.id, newPassword);
     return ctx.json({ success: true, message: '密码修改成功' });
+});
+
+route('POST', '/profile/change-email', requireApiOrLogin, async ctx => {
+    const body = await ctx.getBody();
+    const email = String(body.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return ctx.json({ success: false, message: '邮箱格式不正确' }, 400);
+    }
+    const existing = await ctx.models.UserModel.findByEmail(email);
+    if (existing && existing.id !== ctx.user.id) {
+        return ctx.json({ success: false, message: '该邮箱已被其他用户使用' }, 400);
+    }
+    if (existing && ctx.user.email === email) {
+        return ctx.json({ success: true, message: '邮箱未变更', email });
+    }
+    await ctx.models.UserModel.updateEmail(ctx.user.id, email);
+    ctx.user.email = email;
+    return ctx.json({ success: true, message: '邮箱修改成功', email });
 });
 
 route('POST', '/profile/api-key/generate', requireApiOrLogin, async ctx => {

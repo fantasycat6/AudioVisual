@@ -50,7 +50,9 @@ npx wrangler pages deploy public --project-name audiovisual
 - ✅ **多主题系统** - 5 套主题（浅色/深色/海洋/森林/暮紫），默认浅色，一键切换并本地持久化
 - ✅ **个性化背景图** - 支持自定义背景图片 URL，默认使用 wetab.link 壁纸，一键恢复默认
 - ✅ **界面重构** - 统一 CSS 变量设计系统，导航栏、卡片、表单、表格、按钮全面重做，清晰整洁
-- ✅ Cloudflare Pages + D1 部署支持（详见 [CLOUDFLARE.md](CLOUDFLARE.md)）
+- ✅ Cloudflare Pages + D1 部署支持（详见 [CLOUDFLARE.md](CLOUDFLARE.md))
+- ✅ 背景壁纸外链失败时自动回退本地副本；导航栏改为用户下拉菜单，个人中心支持修改邮箱
+- ✅ 用户列表按 ID 升序显示；默认仅启用「冰豆解析」并移除「茉小影」；智能选择解析失败自动切换下一个接口
 
 ### 历史更新 (2026-04-07)
 - ✅ 修复登录功能的 Session 和 Flash 机制问题

@@ -113,19 +113,24 @@ router.get('/api/parse/smart', smartParseAuth, async (req, res) => {
         });
 
         try {
-            // 检查解析站首页是否可达
-            const probeUrl = api.url.startsWith('http') ? api.url : 'https://' + api.url;
-            const cleanProbeUrl = probeUrl.split('?')[0];
+            // 直接探测「解析地址 + 视频链接」，而不是只探测接口首页
+            const baseUrl = api.url.startsWith('http') ? api.url : 'https://' + api.url;
+            const probeUrl = baseUrl + encodeURIComponent(video_url);
 
-            const response = await axios.head(cleanProbeUrl, { 
+            const response = await axios.get(probeUrl, {
                 timeout: 5000,
-                validateStatus: (status) => status < 500
+                maxRedirects: 3,
+                validateStatus: (status) => status < 400,
+                headers: { 'User-Agent': 'Mozilla/5.0 (compatible; AudioVisual/1.0)' }
             });
 
-            if (response.status < 500) {
+            const body = typeof response.data === 'string' ? response.data.slice(0, 2000) : '';
+            const failed = /解析失败|播放地址获取失败|视频不存在|video not found/i.test(body);
+            if (response.status < 400 && !failed) {
                 successApi = api;
                 break;
             }
+            console.log(`[解析] 接口 ${api.name} 未返回有效结果`);
         } catch (error) {
             console.log(`[解析] 接口 ${api.name} 不可达:`, error.message);
             continue;
@@ -306,6 +311,27 @@ router.post('/profile/change-password', apiKeyOrLoginRequired, (req, res) => {
     UserModel.updatePassword(user.id, new_password);
 
     res.json({ success: true, message: '密码修改成功' });
+});
+
+// 修改邮箱
+router.post('/profile/change-email', apiKeyOrLoginRequired, (req, res) => {
+    const email = String(req.body.email || '').trim().toLowerCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ success: false, message: '邮箱格式不正确' });
+    }
+
+    const existing = UserModel.findByEmail(email);
+    if (existing && existing.id !== req.user.id) {
+        return res.status(400).json({ success: false, message: '该邮箱已被其他用户使用' });
+    }
+    if (existing && req.user.email === email) {
+        return res.json({ success: true, message: '邮箱未变更', email });
+    }
+
+    UserModel.updateEmail(req.user.id, email);
+    req.user.email = email;
+    res.json({ success: true, message: '邮箱修改成功', email });
 });
 
 // favicon 重定向

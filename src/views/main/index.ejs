@@ -276,7 +276,7 @@
             </div>
             <div id="loadingOverlay" class="loading-overlay" style="display: none;">
                 <div class="spinner"></div>
-                <p class="loading-text">正在解析，请稍候...</p>
+                <p class="loading-text" id="loadingText">正在解析，请稍候...</p>
             </div>
             <div id="errorDisplay" class="error-display" style="display: none;">
                 <h3>解析失败</h3>
@@ -306,55 +306,77 @@
     const resultArea = document.getElementById('resultArea');
     const placeholder = document.getElementById('placeholder');
     const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
     const errorDisplay = document.getElementById('errorDisplay');
     const errorMessage = document.getElementById('errorMessage');
     const resultIframe = document.getElementById('resultIframe');
-    
+
+    // 智能选择模式下按顺序自动切换所有已启用的接口
+    const apiIds = Array.from(apiSelect.options).map(o => o.value).filter(Boolean);
+    let triedIds = new Set();
+
+    function nextUntriedId() {
+        return apiIds.find(id => !triedIds.has(id)) || null;
+    }
+
+    function showError(message) {
+        loadingOverlay.style.display = 'none';
+        resultIframe.style.display = 'none';
+        errorDisplay.style.display = 'block';
+        errorMessage.textContent = message || '解析失败，请检查链接或稍后重试';
+    }
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const videoUrl = videoUrlInput.value.trim();
         if (!videoUrl) {
             alert('请输入视频链接');
             return;
         }
-        
-        // 显示加载状态
+
         placeholder.style.display = 'none';
         errorDisplay.style.display = 'none';
         resultIframe.style.display = 'none';
         loadingOverlay.style.display = 'flex';
-        
-        const apiId = apiSelect.value;
-        // 内部请求：不带type参数，后端默认按json处理，需要登录
-        let url = `/api/parse/smart?video_url=${encodeURIComponent(videoUrl)}`;
-        if (apiId) {
-            url += `&api_id=${apiId}`;
-        }
-        
-        try {
-            const response = await fetch(url);
-            // 如果未登录，会重定向到登录页
-            if (response.redirected) {
-                window.location.href = response.url;
-                return;
+
+        const explicitId = apiSelect.value;
+        triedIds = new Set();
+        let currentId = explicitId || nextUntriedId();
+        let lastMessage = '';
+
+        while (currentId) {
+            triedIds.add(currentId);
+            const option = apiSelect.querySelector(`option[value="${currentId}"]`);
+            loadingText.textContent = `正在尝试：${option ? option.textContent : '解析接口'} ...`;
+
+            try {
+                // max_retries=1：一次只尝试当前接口，由前端负责自动切换下一个
+                const url = `/api/parse/smart?video_url=${encodeURIComponent(videoUrl)}` +
+                    `&api_id=${currentId}&max_retries=1`;
+                const response = await fetch(url);
+                if (response.redirected) {
+                    window.location.href = response.url;
+                    return;
+                }
+                const data = await response.json();
+
+                if (data.success && data.parse_url) {
+                    loadingOverlay.style.display = 'none';
+                    resultIframe.style.display = 'block';
+                    resultIframe.src = data.parse_url;
+                    return;
+                }
+                lastMessage = data.message || '解析失败';
+            } catch (error) {
+                lastMessage = '网络错误，请稍后重试';
             }
-            const data = await response.json();
-            
-            if (data.success && data.parse_url) {
-                loadingOverlay.style.display = 'none';
-                resultIframe.style.display = 'block';
-                resultIframe.src = data.parse_url;
-            } else {
-                loadingOverlay.style.display = 'none';
-                errorDisplay.style.display = 'block';
-                errorMessage.textContent = data.message || '解析失败，请尝试更换接口或检查链接';
-            }
-        } catch (error) {
-            loadingOverlay.style.display = 'none';
-            errorDisplay.style.display = 'block';
-            errorMessage.textContent = '网络错误，请稍后重试';
+
+            // 用户显式选择接口时不自动切换；智能选择时继续尝试下一个
+            currentId = explicitId ? null : nextUntriedId();
         }
+
+        showError(lastMessage || '所有解析接口均失败，请检查链接或稍后重试');
     });
     
     // 监听 iframe 加载完成

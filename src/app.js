@@ -53,8 +53,9 @@ async function startServer() {
     const app = express();
     const PORT = process.env.PORT || 5000;
     
-    // 静态文件目录
+    // 静态文件目录（/public 兼容旧路径；根路径与 Cloudflare Pages 输出目录一致）
     app.use('/public', express.static(path.join(process.cwd(), 'public')));
+    app.use(express.static(path.join(process.cwd(), 'public')));
     
     // 为favicon.ico提供根路径访问支持
     app.get('/favicon.ico', (req, res) => {

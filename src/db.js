@@ -228,6 +228,11 @@ const UserModel = {
         db.run('UPDATE users SET password_hash = ? WHERE id = ?', [passwordHash, userId]);
         saveDatabase();
     },
+
+    updateEmail(userId, email) {
+        db.run('UPDATE users SET email = ? WHERE id = ?', [email, userId]);
+        saveDatabase();
+    },
     
     generateApiKey(userId) {
         const apiKey = 'av_' + crypto.randomBytes(32).toString('hex');
@@ -246,7 +251,7 @@ const UserModel = {
     },
     
     findAll() {
-        const result = db.exec('SELECT * FROM users ORDER BY created_at DESC');
+        const result = db.exec('SELECT * FROM users ORDER BY id ASC');
         if (result.length === 0) return [];
         return result[0].values.map(row => this._rowToUser(result[0].columns, row));
     },
@@ -805,35 +810,34 @@ const BackupFile = {
 // ============================================
 
 const DEFAULT_APIS = [
-    { name: "虾米视频解析", url: "https://jx.xmflv.com/?url=", sort_order: 1 },
-    { name: "七七云解析", url: "https://jx.77flv.cc/?url=", sort_order: 2 },
-    { name: "Player-JY", url: "https://jx.playerjy.com/?url=", sort_order: 3 },
-    { name: "789解析", url: "https://jiexi.789jiexi.icu:4433/?url=", sort_order: 4 },
-    { name: "极速解析", url: "https://jx.2s0.cn/player/?url=", sort_order: 5 },
-    { name: "冰豆解析", url: "https://bd.jx.cn/?url=", sort_order: 6 },
-    { name: "973解析", url: "https://jx.973973.xyz/?url=", sort_order: 7 },
-    { name: "CK", url: "https://www.ckplayer.vip/jiexi/?url=", sort_order: 8 },
-    { name: "七哥解析", url: "https://jx.nnxv.cn/tv.php?url=", sort_order: 9 },
-    { name: "夜幕", url: "https://www.yemu.xyz/?url=", sort_order: 10 },
-    { name: "盘古", url: "https://www.pangujiexi.com/jiexi/?url=", sort_order: 11 },
-    { name: "playm3u8", url: "https://www.playm3u8.cn/jiexi.php?url=", sort_order: 12 },
-    { name: "芒果TV1", url: "https://video.isyour.love/player/getplayer?url=", sort_order: 13 },
-    { name: "芒果TV2", url: "https://im1907.top/?jx=", sort_order: 14 },
-    { name: "HLS解析", url: "https://jx.hls.one/?url=", sort_order: 15 },
+    { name: "虾米视频解析", url: "https://jx.xmflv.com/?url=", sort_order: 1, is_enabled: false },
+    { name: "七七云解析", url: "https://jx.77flv.cc/?url=", sort_order: 2, is_enabled: false },
+    { name: "Player-JY", url: "https://jx.playerjy.com/?url=", sort_order: 3, is_enabled: false },
+    { name: "789解析", url: "https://jiexi.789jiexi.icu:4433/?url=", sort_order: 4, is_enabled: false },
+    { name: "极速解析", url: "https://jx.2s0.cn/player/?url=", sort_order: 5, is_enabled: false },
+    { name: "冰豆解析", url: "https://bd.jx.cn/?url=", sort_order: 6, is_enabled: true },
+    { name: "973解析", url: "https://jx.973973.xyz/?url=", sort_order: 7, is_enabled: false },
+    { name: "CK", url: "https://www.ckplayer.vip/jiexi/?url=", sort_order: 8, is_enabled: false },
+    { name: "七哥解析", url: "https://jx.nnxv.cn/tv.php?url=", sort_order: 9, is_enabled: false },
+    { name: "夜幕", url: "https://www.yemu.xyz/?url=", sort_order: 10, is_enabled: false },
+    { name: "盘古", url: "https://www.pangujiexi.com/jiexi/?url=", sort_order: 11, is_enabled: false },
+    { name: "playm3u8", url: "https://www.playm3u8.cn/jiexi.php?url=", sort_order: 12, is_enabled: false },
+    { name: "芒果TV1", url: "https://video.isyour.love/player/getplayer?url=", sort_order: 13, is_enabled: false },
+    { name: "芒果TV2", url: "https://im1907.top/?jx=", sort_order: 14, is_enabled: false },
+    { name: "HLS解析", url: "https://jx.hls.one/?url=", sort_order: 15, is_enabled: false },
 ];
 
 const DEFAULT_DRAMA_SITES = [
-    { name: "影巢movie", url: "https://www.movie1080.xyz/", description: "高清影视资源，美日韩剧优选", icon: "🎬", sort_order: 1 },
-    { name: "猴影工坊", url: "https://monkey-flix.com/", description: "Netflix同步资源，猴影精选", icon: "🐒", sort_order: 2 },
-    { name: "茉小影", url: "https://www.letu.me/", description: "小清新影视导航，资源丰富", icon: "🌸", sort_order: 3 },
-    { name: "网飞猫", url: "https://www.ncat21.com/", description: "网飞猫影视，追剧首选", icon: "🐱", sort_order: 4 },
+    { name: "影巢movie", url: "https://www.movie1080.xyz/", description: "高清影视资源，美日韩剧优选", icon: "🎬", sort_order: 1, is_enabled: true },
+    { name: "猴影工坊", url: "https://monkey-flix.com/", description: "Netflix同步资源，猴影精选", icon: "🐒", sort_order: 2, is_enabled: true },
+    { name: "网飞猫", url: "https://www.ncat21.com/", description: "网飞猫影视，追剧首选", icon: "🐱", sort_order: 3, is_enabled: true },
 ];
 
 function initDefaultData() {
     // 初始化解析接口
     if (ParseAPI.count() === 0) {
         for (const api of DEFAULT_APIS) {
-            ParseAPI.create(api.name, api.url, api.sort_order);
+            ParseAPI.create(api.name, api.url, api.sort_order, api.is_enabled);
         }
         console.log(`[INFO] 已初始化 ${DEFAULT_APIS.length} 个解析接口`);
     }
@@ -841,7 +845,7 @@ function initDefaultData() {
     // 初始化影视导航
     if (DramaSite.count() === 0) {
         for (const site of DEFAULT_DRAMA_SITES) {
-            DramaSite.create(site.name, site.url, site.description, site.icon, site.sort_order);
+            DramaSite.create(site.name, site.url, site.description, site.icon, site.sort_order, site.is_enabled);
         }
         console.log(`[INFO] 已初始化 ${DEFAULT_DRAMA_SITES.length} 个影视导航`);
     }

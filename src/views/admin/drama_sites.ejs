@@ -325,7 +325,10 @@
                 </div>
                 <p class="site-description"><%= site.description || '暂无描述' %></p>
                 <div class="site-footer">
-                    <div class="toggle-switch <%= site.is_enabled ? 'active' : '' %>" onclick="toggleSite(<%= site.id %>)"></div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div class="toggle-switch <%= site.is_enabled ? 'active' : '' %>" onclick="toggleSite(<%= site.id %>)"></div>
+                        <span style="font-size:12px;color:var(--text-muted);"><%= site.is_enabled ? '已启用' : '已禁用' %></span>
+                    </div>
                     <div class="site-actions">
                         <button class="btn btn-secondary btn-sm" onclick="showEditModal(<%= site.id %>, '<%= site.name %>', '<%= site.url %>', '<%= site.description || '' %>', '<%= site.icon %>')">编辑</button>
                         <button class="btn btn-danger btn-sm" onclick="deleteSite(<%= site.id %>)">删除</button>
