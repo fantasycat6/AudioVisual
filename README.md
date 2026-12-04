@@ -21,7 +21,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/fantasycat6/AudioVisual)
 
-一键部署会自动克隆仓库到你的账号、创建 D1 数据库并回填 `database_id`、配置自动构建；完成后仍需设置 `SESSION_SECRET` 和 `ADMIN_PASSWORD` 两个 Secret。
+一键部署会自动克隆仓库到你的账号、创建 D1 数据库并回填 `database_id`、配置自动构建。默认管理员为 **`admin` / `admin`**（写在 `wrangler.toml` 的 `[vars]` 中），部署后只需设置 `SESSION_SECRET` Secret；生产环境建议再用 Secret 覆盖 `ADMIN_PASSWORD` 并尽快改掉默认密码。
 
 手动部署方式：
 
@@ -107,11 +107,14 @@ TZ=Asia/Shanghai
 SESSION_SECRET=your-secure-secret-key-here-change-this-min-32-chars
 DB_PATH=./data/audiovisual.db
 
-# (可选) 设置初始管理员账号；留空时第一个注册用户自动成为管理员
+# 默认管理员账号：admin / admin（首次登录后请立即修改密码）
+# 三项全部留空时，第一个注册的用户会自动成为管理员
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=your-strong-password-here
+ADMIN_PASSWORD=admin
 ADMIN_EMAIL=admin@example.com
 ```
+
+⚠️ **安全提醒**：默认账号 `admin` / 密码 `admin` 仅用于快速体验，暴露到公网前务必修改密码。
 
 生成强 `SESSION_SECRET`：
 
@@ -282,7 +285,7 @@ CMD ["node", "src/app.js"]
 1. **修改默认配置**
    - 更换默认端口 (5000)
    - 设置强 SESSION_SECRET (至少32位随机字符)
-   - 配置强密码的管理员账号
+   - 将默认管理员 `admin / admin` 改为强密码（本地改 `.env`，云端用 Secret 覆盖 `ADMIN_PASSWORD`）
 
 2. **启用 HTTPS**
    - 使用 Nginx 反向代理 + SSL 证书

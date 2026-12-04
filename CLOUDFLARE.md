@@ -57,7 +57,14 @@ npx wrangler pages secret put ADMIN_PASSWORD --project-name audiovisual
 ```
 
 `SESSION_SECRET` 建议使用 32 位以上随机字符串。
-`ADMIN_USERNAME` / `ADMIN_EMAIL` 可在 `wrangler.toml` 的 `[vars]` 中配置；若不配置管理员，则第一个注册用户自动成为管理员。
+
+默认管理员账号为 **`admin` / `admin`**，`ADMIN_USERNAME`、`ADMIN_PASSWORD`、`ADMIN_EMAIL` 三项均写在 `wrangler.toml` 的 `[vars]` 中，首次初始化时自动创建。生产环境建议用 Secret 覆盖默认密码（Secret 优先级高于 `[vars]`）：
+
+```bash
+npx wrangler pages secret put ADMIN_PASSWORD --project-name audiovisual
+```
+
+若把三项变量全部移除，则第一个注册用户会自动成为管理员。
 
 ### 2.4 构建并部署
 
@@ -81,7 +88,7 @@ npx wrangler pages deploy public --project-name audiovisual
 | 构建输出目录 | `public` |
 | 环境变量 | `NODE_VERSION=20` |
 | D1 绑定 | 变量名 `DB`，绑定自建 D1 数据库 |
-| 密钥（Secret） | `SESSION_SECRET`、`ADMIN_PASSWORD` |
+| 密钥（Secret） | `SESSION_SECRET`（必填）；`ADMIN_PASSWORD`（可选，用于覆盖默认 admin） |
 | 明文变量（vars） | `ADMIN_USERNAME`、`ADMIN_EMAIL`（可选） |
 
 Pages 会在每次推送到 `master` 分支时自动构建、生成 `functions/[[path]].js` 并部署。首次打开部署后的站点即自动完成 D1 初始化（建表 + 默认数据），详见本文开头的说明。
@@ -90,7 +97,7 @@ Pages 会在每次推送到 `master` 分支时自动构建、生成 `functions/[
 
 README 顶部提供了 Deploy to Cloudflare 按钮。它会读取仓库根目录的 `wrangler.toml`，自动克隆仓库到你的 GitHub/GitLab 账号、创建 D1 数据库并回填 `database_id`、配置自动构建。部署完成后仍需：
 
-1. 在 Cloudflare 项目设置中添加 Secret：`SESSION_SECRET`、`ADMIN_PASSWORD`。
+1. 在 Cloudflare 项目设置中添加 Secret：`SESSION_SECRET`；如需修改默认密码，再添加 `ADMIN_PASSWORD`。
 2. 确认构建命令为 `npm install && npm run build:cf`，输出目录为 `public`。
 3. 首次打开站点触发 D1 自动初始化。
 

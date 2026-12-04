@@ -15,7 +15,9 @@ binding = "DB"
 database_name = "audiovisual"
 database_id = "00000000-0000-0000-0000-000000000000"
 
-# 管理员账号（密码请通过 Cloudflare Secret 配置，不要写在这里）
+# 管理员账号：首次初始化默认创建 admin / admin
+# 生产环境请通过 Cloudflare Secret 设置 ADMIN_PASSWORD 覆盖此值，并尽快修改密码
 [vars]
 ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "admin"
 ADMIN_EMAIL = "admin@example.com"
