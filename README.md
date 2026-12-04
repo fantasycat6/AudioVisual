@@ -21,7 +21,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/fantasycat6/AudioVisual)
 
-一键部署会自动克隆仓库到你的账号、创建 D1 数据库并回填 `database_id`、配置自动构建。部署后请设置 `SESSION_SECRET` Secret。没有预置管理员账号——**第一个自行注册的用户会自动成为管理员**。其他变量和密钥可按需要自行添加。
+一键部署会自动克隆仓库到你的账号、创建 D1 数据库并回填 `database_id`、配置自动构建。部署后请设置 `SESSION_SECRET` Secret。管理员账号有两种方式：配置 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL` 三个 Secret 可在初始化时自动创建指定管理员；都不配置时，**第一个自行注册的用户会自动成为管理员**。其他变量和密钥可按需要自行添加。
 
 手动部署方式：
 
@@ -110,7 +110,7 @@ SESSION_SECRET=your-secure-secret-key-here-change-this-min-32-chars
 DB_PATH=./data/audiovisual.db
 ```
 
-ℹ️ **管理员账号**：没有预置的默认账号。启动后访问 `/register` 注册第一个用户，该用户会自动成为管理员。
+ℹ️ **管理员账号**：在 `.env` 中同时填写 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL`，且数据库尚无用户时，会自动创建该管理员；三项留空时，访问 `/register` 注册的第一个用户会自动成为管理员。云端等价做法是在 Pages 项目设置中添加同名 Secret。
 
 生成强 `SESSION_SECRET`：
 
@@ -257,7 +257,7 @@ server {
 1. 在 Cloudflare 创建 Pages 项目并连接本仓库的 `master` 分支。
 2. 构建设置：构建命令 `npm install && npm run build:cf`，输出目录 `public`，环境变量 `NODE_VERSION=20`。
 3. 仓库根目录的 `wrangler.toml` 已声明 binding 名为 `DB` 的 D1 绑定；一键部署会自动创建数据库并回填 ID，手动部署时请把 Cloudflare 返回的 `database_id` 填入该文件。
-4. 在 Pages 项目设置中添加密钥 `SESSION_SECRET`（建议用 Secret 而非明文）；其他变量和密钥可按需要自行添加。第一个注册的用户会自动成为管理员。
+4. 在 Pages 项目设置中添加密钥 `SESSION_SECRET`（建议用 Secret 而非明文）；如需预置管理员，再添加 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL` 三个 Secret；都未配置时第一个注册的用户会自动成为管理员。其他变量和密钥可按需要自行添加。
 5. 首次打开站点会自动建表并写入默认解析接口与影视导航，无需手动执行 SQL。
 6. 修改任何 `.ejs` 模板后需重新构建（提交后 Pages 会自动构建）；生成文件不入库。
 
