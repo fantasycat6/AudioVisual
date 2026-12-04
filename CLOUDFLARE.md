@@ -55,7 +55,7 @@ npx wrangler d1 execute audiovisual --remote --file=./schema.sql
 npx wrangler pages secret put SESSION_SECRET --project-name audiovisual
 ```
 
-`SESSION_SECRET` 建议使用 32 位以上随机字符串。其他变量/密钥可按需要自行添加（Secret 优先级高于 `[vars]`）：
+`SESSION_SECRET` 建议使用 32 位以上随机字符串。所有变量/密钥都直接在 Cloudflare Pages 项目设置中添加，不写进 `wrangler.toml` 或仓库文件：
 
 ```bash
 npx wrangler pages secret put VAR_NAME --project-name audiovisual
