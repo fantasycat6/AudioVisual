@@ -319,6 +319,7 @@ route('GET', '/api/parse/smart', smartParseAuth, async ctx => {
 
     const startTime = Date.now();
     const triedApis = [];
+    const probeErrors = [];
     let successApi = null;
 
     for (let i = 0; i < Math.min(maxRetries, apis.length); i++) {
@@ -342,17 +343,22 @@ route('GET', '/api/parse/smart', smartParseAuth, async ctx => {
             } finally {
                 clearTimeout(timer);
             }
-            if (response.status < 400) {
-                const body = (await response.text()).slice(0, 2000);
-                const failed = /解析失败|播放地址获取失败|视频不存在|video not found/i.test(body);
-                if (!failed) {
-                    successApi = api;
-                    break;
-                }
+            // Cloudflare 边缘节点访问国内解析接口常受网络限制（5xx / Invalid URL string / 超时），
+            // 但真正加载解析页的是用户浏览器，其网络环境与边缘节点不同。
+            // 因此只有接口「明确返回失败内容」才判定不可用并切换；网络层探测失败一律信任接口配置放行。
+            const body = (await response.text()).slice(0, 2000);
+            const explicitFail = /解析失败|播放地址获取失败|视频不存在|video not found|该视频不存在|资源不存在/i.test(body);
+            if (!explicitFail) {
+                successApi = api;
+                break;
             }
-            console.log(`[解析] 接口 ${api.name} 未返回有效结果`);
+            probeErrors.push(`${api.name}: 接口明确返回失败(${body.slice(0, 80)})`);
+            console.log(`[解析] 接口 ${api.name} 明确返回失败`);
         } catch (error) {
-            console.log(`[解析] 接口 ${api.name} 不可达: ${error.message}`);
+            // 边缘探测失败（网络/超时/Invalid URL）不代表用户浏览器无法解析，信任接口放行
+            probeErrors.push(`${api.name}: 边缘探测失败(${error.name} ${error.message})，已信任放行`);
+            successApi = api;
+            break;
         }
     }
 
@@ -365,7 +371,7 @@ route('GET', '/api/parse/smart', smartParseAuth, async ctx => {
             success: !!successApi,
             api_id: successApi?.id || null,
             api_name: successApi?.name || 'unknown',
-            error_message: successApi ? '' : 'All parse APIs failed',
+            error_message: successApi ? '' : probeErrors.join(' | ') || 'All parse APIs failed',
             response_time_ms: responseTimeMs
         });
     } catch (error) {
