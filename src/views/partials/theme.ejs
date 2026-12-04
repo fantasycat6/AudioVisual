@@ -144,20 +144,25 @@
     }
 
     /* ============ 全局基础 ============ */
+    /* 背景挂在根元素 html 上：根元素背景会传播到 canvas，canvas 始终铺满整个视口。
+       这样无论页面多长、滚动到底部，壁纸都能完整覆盖，不会在底部露出未覆盖的纯色区域。
+       之前把背景设在 body 上，滚动到底时 body 背景绘制区与视口底部不完全重合，导致底部裸露。
+       body 保持透明，让 html 的背景透出来。 */
     html {
-        background-color: var(--bg);
-    }
-
-    body {
         background-color: var(--bg);
         background-image: var(--bg-image);
         background-size: cover;
         background-position: center center;
         background-repeat: no-repeat;
         background-attachment: fixed;
+        transition: background-color 0.25s ease;
+    }
+
+    body {
+        background-color: transparent;
         color: var(--text);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        transition: background-color 0.25s ease, color 0.25s ease;
+        transition: color 0.25s ease;
     }
 
     ::selection {
