@@ -8,7 +8,7 @@
     "dev": "nodemon src/app.js",
     "build:cf": "node scripts/build-cloudflare.js",
     "dev:cf": "wrangler pages dev public",
-    "test:cf": "node scripts/test-cloudflare.js",
+    "test:cf": "npm run build:cf && node scripts/test-cloudflare.js",
     "deploy:cf": "npm run build:cf && wrangler pages deploy public"
   },
   "dependencies": {

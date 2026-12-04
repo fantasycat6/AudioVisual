@@ -29,6 +29,7 @@ coverage/
 # ============ Cloudflare 构建产物（由 npm run build:cf 生成） ============
 functions/
 worker/templates.generated.js
+worker/static.generated.js
 # wrangler.toml 是正式配置，需提交以便 Cloudflare 一键部署识别 D1 绑定
 # 本地个人覆盖配置使用 wrangler.local.toml，不会提交
 wrangler.local.toml

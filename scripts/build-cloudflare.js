@@ -16,7 +16,15 @@ const ROOT = path.resolve(__dirname, '..');
 const VIEWS_DIR = path.join(ROOT, 'src', 'views');
 const WORKER_DIR = path.join(ROOT, 'worker');
 const TEMPLATES_FILE = path.join(WORKER_DIR, 'templates.generated.js');
+const STATIC_FILE = path.join(WORKER_DIR, 'static.generated.js');
 const OUTPUT_FILE = path.join(ROOT, 'functions', '[[path]].js');
+
+// Pages 的 catch-all 路由会拦截所有请求（含静态文件），无法依赖平台静态资源服务。
+// 将少量必需的静态资源内联为 base64，由 Worker 直接返回，保证 favicon 与背景回退图可用。
+const INLINE_ASSETS = [
+    { route: '/favicon.ico', file: 'favicon.ico', type: 'image/x-icon' },
+    { route: '/wallpapers/default.jpg', file: 'wallpapers/default.jpg', type: 'image/jpeg' }
+];
 
 // EJS 编译产物中会被当作自由变量的关键字 / 全局对象
 const KEYWORDS = new Set([
@@ -145,6 +153,50 @@ function buildTemplates() {
     console.log(`[build] 已编译 ${files.length} 个 EJS 模板 -> worker/templates.generated.js`);
 }
 
+function buildStaticAssets() {
+    const entries = [];
+    for (const asset of INLINE_ASSETS) {
+        const full = path.join(ROOT, 'public', asset.file);
+        if (!fs.existsSync(full)) {
+            console.warn(`[build] 跳过不存在的静态资源: ${asset.file}`);
+            continue;
+        }
+        const base64 = fs.readFileSync(full).toString('base64');
+        entries.push({ route: asset.route, type: asset.type, base64 });
+    }
+    const lines = [
+        '/* eslint-disable */',
+        '// 本文件由 scripts/build-cloudflare.js 自动生成，请勿手动修改',
+        'const assets = {'
+    ];
+    for (const e of entries) {
+        lines.push(`  ${JSON.stringify(e.route)}: { type: ${JSON.stringify(e.type)}, base64: ${JSON.stringify(e.base64)} },`);
+    }
+    lines.push(
+        '};',
+        'function decodeBase64(b64) {',
+        '  const bin = atob(b64);',
+        '  const bytes = new Uint8Array(bin.length);',
+        '  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);',
+        '  return bytes;',
+        '}',
+        'function getInlineAsset(pathname) {',
+        '  const asset = assets[pathname];',
+        '  if (!asset) return null;',
+        '  return new Response(decodeBase64(asset.base64), {',
+        '    headers: {',
+        "      'Content-Type': asset.type,",
+        "      'Cache-Control': 'public, max-age=86400'",
+        '    }',
+        '  });',
+        '}',
+        'module.exports = { getInlineAsset };',
+        ''
+    );
+    fs.writeFileSync(STATIC_FILE, lines.join('\n'), 'utf8');
+    console.log(`[build] 已内联 ${entries.length} 个静态资源 -> worker/static.generated.js`);
+}
+
 async function buildWorker() {
     fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
     await esbuild.build({
@@ -169,6 +221,7 @@ async function buildWorker() {
 
 (async () => {
     buildTemplates();
+    buildStaticAssets();
     await buildWorker();
 })().catch(err => {
     console.error('[build] 构建失败:', err);

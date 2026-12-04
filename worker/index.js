@@ -17,6 +17,7 @@ const {
     parseBody, wantsJson, toBool
 } = require('./utils');
 const { render } = require('./templates.generated');
+const { getInlineAsset } = require('./static.generated');
 
 const routes = [];
 
@@ -1002,10 +1003,9 @@ function createContext(request, env, matches, models) {
 async function handleRequest(request, env) {
     const url = new URL(request.url);
 
-    // Pages 静态资源由平台直接处理；这里只兜底 favicon
-    if (url.pathname === '/favicon.ico') {
-        return new Response(null, { status: 404 });
-    }
+    // catch-all 路由会拦截静态文件，favicon / 背景回退图由内联资源直接返回
+    const inlineAsset = getInlineAsset(url.pathname);
+    if (inlineAsset) return inlineAsset;
 
     await ensureInit(env);
     const models = createModels(env);
