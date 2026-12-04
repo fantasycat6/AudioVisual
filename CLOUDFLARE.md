@@ -81,7 +81,7 @@ npx wrangler pages deploy public --project-name audiovisual
 
 | 设置项 | 值 |
 |---|---|
-| 分支 | `nodejs` |
+| 分支 | `master` |
 | 构建命令 | `npm install && npm run build:cf` |
 | 构建输出目录 | `public` |
 | 环境变量 | `NODE_VERSION=20` |
@@ -89,7 +89,7 @@ npx wrangler pages deploy public --project-name audiovisual
 | 密钥（Secret） | `SESSION_SECRET`、`ADMIN_PASSWORD` |
 | 明文变量（vars） | `ADMIN_USERNAME`、`ADMIN_EMAIL`（可选） |
 
-Pages 会在每次推送到 `nodejs` 分支时自动构建、生成 `functions/[[path]].js` 并部署。首次打开部署后的站点即自动完成 D1 初始化（建表 + 默认数据），详见本文开头的说明。
+Pages 会在每次推送到 `master` 分支时自动构建、生成 `functions/[[path]].js` 并部署。首次打开部署后的站点即自动完成 D1 初始化（建表 + 默认数据），详见本文开头的说明。
 
 ---
 

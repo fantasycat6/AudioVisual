@@ -1,6 +1,6 @@
 # AudioVisual Web - 视频解析平台 (Node.js版本)
 
-基于 Node.js + Express 的视频解析 Web 平台，是 Python Flask 版本 AudioVisual 项目的完整复刻与增强。
+基于 Node.js + Express 的视频解析 Web 平台。本仓库为独立仓库（非 fork），同时保存 Python Flask 版（`main` 分支）与 Node.js 版（`master` 分支）。
 
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-4.x-blue.svg)](https://expressjs.com/)
@@ -9,9 +9,11 @@
 
 ## 🌟 项目分支
 
-本项目是 AudioVisual 的 **Node.js 版本**，托管在 `nodejs` 分支：
-- **主分支 (main/master)**: Python Flask 版本
-- **当前分支 (nodejs)**: Node.js + Express 版本 ⬅️
+| 分支 | 内容 | 说明 |
+|---|---|---|
+| **`master`** | Node.js + Express + Cloudflare Pages 版 | 默认分支，本页内容 ⬅️ |
+| **`main`** | Python Flask v3.0 版 | 原 Python 版完整代码 |
+| `legacy-static` | 早期静态站点存档 | 从旧 fork 的 `master` 分支保留 |
 
 ## ☁️ Cloudflare Pages + D1 支持
 
@@ -30,7 +32,7 @@ npx wrangler pages deploy public --project-name audiovisual
 | 构建命令 | `npm install && npm run build:cf` |
 | 构建输出目录 | `public` |
 | `NODE_VERSION` | `20` |
-| 分支 | `nodejs` |
+| 分支 | `master` |
 
 `worker/templates.generated.js` 与 `functions/[[path]].js` 是构建产物，已加入 `.gitignore`，由构建命令自动生成。完整配置、D1 绑定、密钥设置与迁移步骤见 [CLOUDFLARE.md](CLOUDFLARE.md)。
 
@@ -78,7 +80,7 @@ npx wrangler pages deploy public --project-name audiovisual
 ### 1. 克隆项目
 
 ```bash
-git clone -b nodejs https://github.com/fantasycat6/AudioVisual.git
+git clone -b master https://github.com/fantasycat6/AudioVisual.git
 cd AudioVisual
 ```
 
@@ -248,7 +250,7 @@ server {
 
 ### Cloudflare Pages + D1（GitHub 自动部署）
 
-1. 在 Cloudflare 创建 Pages 项目并连接本仓库的 `nodejs` 分支。
+1. 在 Cloudflare 创建 Pages 项目并连接本仓库的 `master` 分支。
 2. 构建设置：构建命令 `npm install && npm run build:cf`，输出目录 `public`，环境变量 `NODE_VERSION=20`。
 3. 创建 D1 数据库，把 `wrangler.toml.example` 的配置合并到 Pages 项目的 D1 绑定（binding 名必须为 `DB`）。
 4. 在 Pages 项目设置中添加密钥 `SESSION_SECRET`、`ADMIN_PASSWORD`；`ADMIN_USERNAME`、`ADMIN_EMAIL` 可放在 `wrangler.toml` 的 `[vars]` 中。
