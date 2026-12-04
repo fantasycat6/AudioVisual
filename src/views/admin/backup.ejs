@@ -20,6 +20,16 @@
         color: var(--text-muted);
     }
     
+    .page-header a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 14px;
+    }
+    
+    .page-header a:hover {
+        color: var(--accent);
+    }
+    
     .card {
         background-color: var(--bg-elevated);
         border-radius: 12px;
@@ -217,7 +227,8 @@
 
 <div class="main-container">
     <div class="page-header">
-        <h1>💾 数据备份与恢复</h1>
+        <a href="/admin">← 返回管理后台</a>
+        <h1 style="margin-top: 12px;">💾 数据备份与恢复</h1>
         <p>管理系统的配置备份文件，包括导出、导入和恢复功能。</p>
     </div>
     
