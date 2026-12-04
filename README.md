@@ -17,7 +17,13 @@
 
 ## ☁️ Cloudflare Pages + D1 支持
 
-除本地 Node.js / PM2 部署外，项目已适配 **Cloudflare Pages Functions + D1** 无服务器部署：
+除本地 Node.js / PM2 部署外，项目已适配 **Cloudflare Pages Functions + D1** 无服务器部署。仓库已包含正式配置文件 `wrangler.toml`，Cloudflare 可据此识别 D1 绑定并一键部署：
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/fantasycat6/AudioVisual)
+
+一键部署会自动克隆仓库到你的账号、创建 D1 数据库并回填 `database_id`、配置自动构建；完成后仍需设置 `SESSION_SECRET` 和 `ADMIN_PASSWORD` 两个 Secret。
+
+手动部署方式：
 
 ```bash
 npm install
@@ -159,7 +165,7 @@ AudioVisual/
 ├── backup/                  # [本地] 备份文件（不提交）
 ├── public/                  # 静态资源（favicon.ico）
 ├── .env.example             # 环境变量示例
-├── wrangler.toml.example    # Cloudflare 配置示例
+├── wrangler.toml            # Cloudflare Pages + D1 正式配置（一键部署读取）
 ├── schema.sql               # D1 表结构（供手动初始化参考）
 ├── CLOUDFLARE.md            # Cloudflare 部署指南
 └── README.md                # 项目说明
@@ -252,7 +258,7 @@ server {
 
 1. 在 Cloudflare 创建 Pages 项目并连接本仓库的 `master` 分支。
 2. 构建设置：构建命令 `npm install && npm run build:cf`，输出目录 `public`，环境变量 `NODE_VERSION=20`。
-3. 创建 D1 数据库，把 `wrangler.toml.example` 的配置合并到 Pages 项目的 D1 绑定（binding 名必须为 `DB`）。
+3. 仓库根目录的 `wrangler.toml` 已声明 binding 名为 `DB` 的 D1 绑定；一键部署会自动创建数据库并回填 ID，手动部署时请把 Cloudflare 返回的 `database_id` 填入该文件。
 4. 在 Pages 项目设置中添加密钥 `SESSION_SECRET`、`ADMIN_PASSWORD`；`ADMIN_USERNAME`、`ADMIN_EMAIL` 可放在 `wrangler.toml` 的 `[vars]` 中。
 5. 首次打开站点会自动建表并写入默认解析接口与影视导航，无需手动执行 SQL。
 6. 修改任何 `.ejs` 模板后需重新构建（提交后 Pages 会自动构建）；生成文件不入库。

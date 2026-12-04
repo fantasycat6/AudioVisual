@@ -41,12 +41,7 @@ npx wrangler login
 npx wrangler d1 create audiovisual
 ```
 
-把命令返回的 `database_id` 填进 `wrangler.toml`：
-
-```bash
-cp wrangler.toml.example wrangler.toml
-# 编辑 wrangler.toml，替换 database_id
-```
+仓库根目录已包含正式配置文件 `wrangler.toml`，其中声明了 binding 名为 `DB` 的 D1 绑定。把命令返回的 `database_id` 填入该文件的 `database_id` 字段即可；使用一键部署按钮时，Cloudflare 会自动创建 D1 并回填此值，可跳过本步。
 
 Worker 会在第一次请求时自动建表；如需手动初始化可执行：
 
@@ -91,12 +86,20 @@ npx wrangler pages deploy public --project-name audiovisual
 
 Pages 会在每次推送到 `master` 分支时自动构建、生成 `functions/[[path]].js` 并部署。首次打开部署后的站点即自动完成 D1 初始化（建表 + 默认数据），详见本文开头的说明。
 
+### 2.6 一键部署按钮
+
+README 顶部提供了 Deploy to Cloudflare 按钮。它会读取仓库根目录的 `wrangler.toml`，自动克隆仓库到你的 GitHub/GitLab 账号、创建 D1 数据库并回填 `database_id`、配置自动构建。部署完成后仍需：
+
+1. 在 Cloudflare 项目设置中添加 Secret：`SESSION_SECRET`、`ADMIN_PASSWORD`。
+2. 确认构建命令为 `npm install && npm run build:cf`，输出目录为 `public`。
+3. 首次打开站点触发 D1 自动初始化。
+
 ---
 
 ## 3. 本地调试 Pages 版本
 
 ```bash
-cp wrangler.toml.example wrangler.toml   # 填入本地 D1 信息
+# 先编辑 wrangler.toml，填入本地 D1 的 database_id，然后：
 npm run build:cf
 npx wrangler pages dev public --d1 DB=audiovisual --local
 ```

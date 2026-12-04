@@ -1,0 +1,21 @@
+# Cloudflare Pages + D1 配置（仓库内正式配置文件）
+# Cloudflare 会根据此文件识别 Pages 项目配置与 D1 绑定（需 V2 构建系统 / Wrangler >= 3.45）。
+# 使用 README 中的 Deploy to Cloudflare 按钮时，Cloudflare 会自动创建 D1 数据库并回填 database_id。
+# 手动部署时：先执行 `npx wrangler d1 create audiovisual`，再把返回的 database_id 填到下方。
+
+name = "audiovisual"
+compatibility_date = "2026-12-04"
+
+# Pages Functions 的静态资源目录（只有 favicon.ico，页面全部由 Worker 渲染）
+pages_build_output_dir = "public"
+
+# D1 数据库绑定，Worker 中通过 env.DB 访问；binding 名称必须是 DB
+[[d1_databases]]
+binding = "DB"
+database_name = "audiovisual"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# 管理员账号（密码请通过 Cloudflare Secret 配置，不要写在这里）
+[vars]
+ADMIN_USERNAME = "admin"
+ADMIN_EMAIL = "admin@example.com"
