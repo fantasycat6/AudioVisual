@@ -1,5 +1,7 @@
 # Cloudflare Pages + D1 部署指南
 
+> 返回：[文档索引](README.md) · [项目概览](../README.md) · [快速开始](getting-started.md)
+
 本项目提供两套可同时维护的运行时：
 
 | 运行时 | 入口 | 数据库 | 会话 |
@@ -101,7 +103,7 @@ Pages 会在每次推送到 `master` 分支时自动构建、生成 `functions/[
 
 ### 2.6 一键部署按钮
 
-README 顶部提供了 Deploy to Cloudflare 按钮。它会读取仓库根目录的 `wrangler.toml`，自动克隆仓库到你的 GitHub/GitLab 账号、创建 D1 数据库并回填 `database_id`、配置自动构建。部署完成后仍需：
+[项目 README](../README.md) 顶部提供了 Deploy to Cloudflare 按钮。它会读取仓库根目录的 `wrangler.toml`，自动克隆仓库到你的 GitHub/GitLab 账号、创建 D1 数据库并回填 `database_id`、配置自动构建。部署完成后仍需：
 
 1. 在 Cloudflare 项目设置中添加 Secret：`SESSION_SECRET`（建议设置）；如需预置管理员，在首次访问站点前添加 `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `ADMIN_EMAIL`。
 2. 确认构建命令为 `npm install && npm run build:cf`，输出目录为 `public`。
