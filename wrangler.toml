@@ -13,7 +13,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "audiovisual"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "56973f3e-fb03-4491-84e8-9feee3eabafe"
 
 # 管理员账号：首次初始化默认创建 admin / admin
 # 生产环境请通过 Cloudflare Secret 设置 ADMIN_PASSWORD 覆盖此值，并尽快修改密码
