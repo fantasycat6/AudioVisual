@@ -162,10 +162,9 @@ AudioVisual/
 │   ├── utils.js             # 工具函数
 │   └── templates.generated.js  # [生成] EJS 预编译模板
 ├── functions/[[path]].js    # [生成] Pages Functions 部署产物
-├── scripts/                 # 构建、测试与历史迁移脚本
+├── scripts/                 # 构建与测试脚本
 │   ├── build-cloudflare.js  # 生成 Worker 产物
-│   ├── test-cloudflare.js   # 模拟 D1 的端到端测试
-│   └── apply-theme-vars.js / fix-button-text.js  # 历史样式迁移
+│   └── test-cloudflare.js   # 模拟 D1 的端到端测试
 ├── data/                    # [本地] SQLite 数据库（不提交）
 ├── backup/                  # [本地] 备份文件（不提交）
 ├── public/                  # 静态资源（favicon.ico）

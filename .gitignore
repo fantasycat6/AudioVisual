@@ -45,5 +45,4 @@ build/
 Thumbs.db
 
 # ============ 本地辅助脚本 ============
-GitUpload.cmd
 *.code-workspace
