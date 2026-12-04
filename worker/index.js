@@ -1036,19 +1036,30 @@ async function handleRequest(request, env) {
     });
 }
 
+async function handleFetch(request, env) {
+    try {
+        return await handleRequest(request, env);
+    } catch (error) {
+        console.error('[Worker Error]', error);
+        return new Response(JSON.stringify({
+            error: 'Internal Server Error',
+            message: error.message
+        }), {
+            status: 500,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' }
+        });
+    }
+}
+
+// fetch：供 Workers 运行时与本地模拟测试（scripts/test-cloudflare.js）使用
+// onRequest：供 Cloudflare Pages Functions（functions/[[path]].js）识别为 catch-all 路由。
+// Pages 的 onRequest 第一个参数是 context（含 request / env），与 Workers 的 fetch(request, env) 签名不同，
+// 这里做适配后再调用同一套 handleFetch 实现。
 module.exports = {
-    async fetch(request, env) {
-        try {
-            return await handleRequest(request, env);
-        } catch (error) {
-            console.error('[Worker Error]', error);
-            return new Response(JSON.stringify({
-                error: 'Internal Server Error',
-                message: error.message
-            }), {
-                status: 500,
-                headers: { 'Content-Type': 'application/json; charset=utf-8' }
-            });
-        }
+    fetch: handleFetch,
+    async onRequest(context, env) {
+        const request = context.request;
+        const bindings = (env && Object.keys(env).length) ? env : context.env;
+        return handleFetch(request, bindings);
     }
 };

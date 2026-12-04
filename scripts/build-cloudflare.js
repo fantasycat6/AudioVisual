@@ -156,6 +156,12 @@ async function buildWorker() {
         target: 'es2022',
         minify: false,
         legalComments: 'none',
+        // Pages Functions 的 functions/[[path]].js 必须导出具名的 onRequest 才会被识别为路由；
+        // esbuild 把 CommonJS 的 module.exports 打包成 export default，因此在此补一个具名别名。
+        // require_index() 由 esbuild 缓存，重复调用返回同一对象，无副作用。
+        footer: {
+            js: '\nconst __avWorker = require_index();\nexport const onRequest = __avWorker.onRequest;\nexport const fetch = __avWorker.fetch;\n'
+        },
         logLevel: 'info'
     });
     console.log(`[build] Worker 已生成 -> functions/[[path]].js`);
